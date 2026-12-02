@@ -1,3 +1,11 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+</head>
+<body>
 <title>تينور من تمارا</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,6 +137,27 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.on *{animation:none!important}}
 </style>
 <style>
+.mob #bar{flex-wrap:nowrap;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(5,5,7,.97)}
+.mob #bar #pg,.mob #bar .sp,.mob #bar #replay,.mob #bar #fs{display:none}
+.mob #bar select{flex:1;min-width:0;font-size:14px}
+.mob #bar button{padding:8px 14px}
+.mob #stage{left:0;top:0;transform-origin:0 0;border-radius:0}
+.mob .slide{padding:44px 34px 56px;gap:22px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;justify-content:flex-start!important}
+.mob h1{font-size:50px}.mob h2{font-size:38px}.mob .kick{font-size:21px}
+.mob .lead{font-size:25px}.mob .card p,.mob .lesson{font-size:22px}
+.mob .row{flex-direction:column}
+.mob .kpi3,.mob .mit,.mob .ask{grid-template-columns:1fr}
+.mob .grid{grid-template-columns:repeat(2,1fr)}
+.mob .card,.mob .stmt,.mob .lesson,.mob .flow{flex:none!important}
+.mob .wm{font-size:90px!important}
+.mob .ln{grid-template-columns:1fr 110px 100px;font-size:20px;gap:8px;padding:8px 6px}
+.mob .cmp .ln{grid-template-columns:1fr 130px 130px;font-size:19px}
+.mob .cmp .ln.all,.mob .cmp .ln.mk{grid-template-columns:1fr 92px 105px 110px;font-size:17px;gap:6px}
+.mob .cmp .ln.fit{grid-template-columns:1fr 70px 70px 90px 80px;font-size:17px;gap:6px}
+.mob .cmp .ln.fit .v,.mob .cmp .ln.mk .v{font-size:18px}
+.mob .hbar{grid-template-columns:160px 1fr 110px;font-size:19px}
+.mob .tlr{grid-template-columns:170px 1fr;font-size:19px}
+.mob .big{font-size:78px}
 .u2{font-size:20px;color:var(--ink2)}
 .card .big,.stat .big{text-align:right}
 .ln .v,.ln .d{text-align:right}
@@ -505,8 +534,9 @@ ${c.b2b?`<section class="slide" data-t="العميل">
 
 const stage=document.getElementById('stage');
 let S=[],cur=0,co='nahdi';
-function fit(){const s=Math.min(innerWidth/1600,(innerHeight-60)/900);stage.style.transform='translate(-50%,calc(-50% - 24px)) scale('+s+')';}
+function fit(){const mob=innerWidth<820&&innerHeight>innerWidth;document.body.classList.toggle('mob',mob);if(mob){const W=760,s=innerWidth/W;stage.style.width=W+'px';stage.style.height=((innerHeight-64)/s)+'px';stage.style.transform='scale('+s+')';return;}stage.style.width='';stage.style.height='';const s=Math.min(innerWidth/1600,(innerHeight-60)/900);stage.style.transform='translate(-50%,calc(-50% - 24px)) scale('+s+')';}
 addEventListener('resize',fit);fit();
+let tx=0,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){show(cur+(dx>0?1:-1));}},{passive:true});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function counts(sl){sl.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now(),D=reduce?0:1300;
   const f=t=>{const u=D?Math.min(1,(t-t0)/D):1,e=1-Math.pow(1-u,3),v=to*e;el.textContent=v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(u<1)requestAnimationFrame(f);};requestAnimationFrame(f);});}
@@ -534,3 +564,6 @@ const m=location.hash.match(/^#(\w+)-(\d+)$/);if(m&&CO[m[1]])co=m[1];
 build();show(m?+m[2]-1:0);
 })();
 </script>
+
+</body>
+</html>
