@@ -1,0 +1,536 @@
+<title>تينور من تمارا</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Kanit:wght@400;600;800;900&display=swap">
+<style>
+/* Layout: a 1600x900 stage scaled to the window; one chapter per slide, each animates on arrival. Slides are rendered from the chosen merchant's audited numbers. Single dark theme (Tenor identity). */
+:root{
+  color-scheme:dark;
+  --bg:#0C0C0C; --card:#16141B; --card2:#1F1C25; --ink:#EEEAF3; --ink2:rgba(238,234,243,.7); --ink3:rgba(238,234,243,.45); --line:rgba(238,234,243,.12);
+  --mag:#E28CFF; --org:#FDBA74; --blue:#9DB0FF; --ok:#5FE0A0; --bad:#FF8A8A;
+  --grad:linear-gradient(123deg,#B600A8 0%,#7621B0 55%,#BE4C00 100%);
+  --f-ar:"Alexandria",Tahoma,sans-serif; --f-num:"Kanit","Alexandria",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#050507;color:var(--ink);font-family:var(--f-ar);overflow:hidden;-webkit-font-smoothing:antialiased}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.en{font-family:var(--f-num);direction:ltr;unicode-bidi:isolate}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--bg);overflow:hidden;direction:rtl;border-radius:6px}
+.slide{position:absolute;inset:0;padding:80px 96px;display:none;flex-direction:column;gap:28px}
+.slide.on{display:flex}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(182,0,168,.18),transparent 65%);left:-300px;top:-300px;pointer-events:none}
+.kick{font-size:22px;font-weight:600;color:var(--mag)}
+h1{margin:0;font-size:60px;font-weight:800;line-height:1.3}
+h2{margin:0;font-size:46px;font-weight:800;line-height:1.35}
+p{margin:0}
+.lead{font-size:26px;color:var(--ink2);line-height:1.7;max-width:1150px}
+.lead b{color:var(--ink)}
+.small{font-size:18px;color:var(--ink3)}
+.row{display:flex;gap:24px;align-items:stretch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{margin:0;font-size:28px}
+.card p{font-size:22px;color:var(--ink2);line-height:1.6}
+.big{font-family:var(--f-num);font-size:96px;font-weight:800;line-height:1;direction:ltr;unicode-bidi:isolate}
+.m{color:var(--mag)}.o{color:var(--org)}.g{color:var(--ok)}.r{color:var(--bad)}
+.card .big.o{color:var(--org)}.card .big.m{color:var(--mag)}
+.lesson{border-radius:22px;padding:20px 26px;background:rgba(182,0,168,.14);border:1px solid rgba(226,140,255,.35);font-size:24px;line-height:1.6;color:var(--ink)}
+.lesson b{color:#F0ABFC}
+.a{opacity:1}
+.on .a{animation:up .7s var(--ease) both;animation-delay:calc(var(--i,0) * 180ms)}
+@keyframes up{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.wm{font-family:var(--f-num);font-weight:900;direction:ltr;display:inline-flex;align-items:center;color:#fff}
+.cap{display:inline-block;position:relative;width:1.18em;height:.66em;border-radius:1em;margin:0 .03em;border:.12em solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--grad) border-box}
+.cap i{position:absolute;top:50%;left:.08em;width:.2em;height:.2em;border-radius:50%;background:var(--grad);transform:translateY(-50%)}
+.on .cap i{animation:dot 2.6s var(--ease) .6s both}
+@keyframes dot{0%{left:.08em}60%,100%{left:calc(100% - .28em)}}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:10px}
+.flow svg{display:block;width:100%;height:auto}
+.nd rect{fill:#221E29;stroke:rgba(238,234,243,.2);stroke-width:2}
+.nd.hot rect{stroke:#E28CFF;stroke-width:3}
+.nd text{font-family:Alexandria;fill:#fff;font-weight:700;font-size:26px}
+.nd text.s{fill:rgba(238,234,243,.55);font-weight:400;font-size:17px}
+.path{fill:none;stroke-width:4}
+.lbl{font-family:Alexandria;font-weight:600;font-size:20px}
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.on .draw{animation:draw 1s var(--ease) both;animation-delay:calc(var(--i,0) * 300ms + 300ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dash{stroke-dasharray:10 10}
+.on .lblin{animation:fade .5s ease both;animation-delay:calc(var(--i,0) * 300ms + 900ms)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.stmt{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 30px;display:flex;flex-direction:column;gap:4px;flex:1}
+.stmt h3{margin:0 0 8px;font-size:24px;display:flex;justify-content:space-between}
+.stmt h3 small{font-size:16px;color:var(--ink3);font-weight:400}
+.ln{display:grid;grid-template-columns:1fr 150px 130px;gap:14px;align-items:baseline;padding:10px 12px;border-radius:12px;font-size:23px}
+.ln>span:first-child{color:var(--ink2)}
+.ln .v{font-family:var(--f-num);font-weight:600;font-size:26px;direction:ltr;unicode-bidi:isolate;text-align:left}
+.ln .d{font-family:var(--f-num);font-size:20px;direction:ltr;unicode-bidi:isolate;text-align:left}
+.ln.tot{border-top:1px solid var(--line);margin-top:6px}
+.ln.tot>span:first-child{color:#fff;font-weight:700}
+.ln.hl{background:rgba(226,140,255,.14)}
+.on .ln.hl{animation:hl 1.4s ease both;animation-delay:calc(var(--i,0) * 180ms + 400ms)}
+@keyframes hl{0%{background:transparent}40%{background:rgba(226,140,255,.32)}100%{background:rgba(226,140,255,.14)}}
+.strike .v{color:var(--ink3);position:relative}
+.strike .x{position:absolute;right:0;left:0;top:55%;height:3px;background:var(--bad);transform-origin:right}
+.on .strike .x{animation:strike .6s var(--ease) both 1.4s}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hbar{display:grid;grid-template-columns:230px 1fr 170px;gap:18px;align-items:center;font-size:22px}
+.hbar>span:first-child{color:var(--ink2)}
+.track{height:34px;border-radius:12px;background:#232028;overflow:hidden;display:flex;direction:ltr}
+.track i{display:block;height:100%;transform-origin:left}
+.on .track i{animation:grow 1.2s var(--ease) both;animation-delay:calc(var(--i,0) * 250ms + 400ms)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.c-cash{background:var(--ok)}.c-sup{background:#8A8396}.c-tam{background:linear-gradient(90deg,#B600A8,#7621B0)}.c-base{background:#5A5560}
+.wf{display:flex;align-items:flex-end;gap:36px;height:400px;padding:0 20px;border-bottom:2px solid var(--line)}
+.wcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:10px}
+.wcol .blk{width:100%;border-radius:14px 14px 4px 4px;transform-origin:bottom}
+.on .wcol .blk{animation:rise 1s var(--ease) both;animation-delay:calc(var(--i,0) * 350ms + 300ms)}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.wcol .val{font-family:var(--f-num);font-size:34px;font-weight:800;direction:ltr;unicode-bidi:isolate}
+.wcap{display:flex;gap:36px;padding:12px 20px 0}
+.wcap span{flex:1;text-align:center;font-size:21px;color:var(--ink2)}
+.tl{display:flex;flex-direction:column;gap:26px}
+.tlr{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:center;font-size:22px}
+.tlr>span{color:var(--ink2)}
+.tlt{position:relative;height:56px;background:#232028;border-radius:14px;direction:ltr}
+.seg{position:absolute;top:0;bottom:0;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;color:#fff;transform-origin:left;white-space:nowrap}
+.on .seg{animation:grow 1.1s var(--ease) both;animation-delay:calc(var(--i,0) * 350ms + 400ms)}
+.rts{display:flex;gap:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.co-btn{font:inherit;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 18px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:border-color .2s,background .2s}
+.co-btn b{font-size:21px}
+.co-btn>span{font-size:16px;color:var(--ink3)}
+.co-btn:hover{border-color:var(--mag)}
+.co-btn.cur{background:#3B1A55;border-color:var(--mag)}
+.co-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cmp .ln{grid-template-columns:1fr 220px 220px;padding:7px 12px;font-size:22px}
+.cmp .ln.all{grid-template-columns:1fr 190px 190px 190px;padding:5px 12px;font-size:21px}
+.cmp .ln.all .v{font-size:22px}
+#co{font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:8px 14px;border:1px solid var(--mag);background:#1B1922;color:var(--ink);max-width:260px}
+.rt{flex:1;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 26px}
+.rt small{display:block;font-size:19px;color:var(--ink3)}
+.rt b{font-family:var(--f-num);font-size:44px;direction:ltr;display:inline-block}
+.rt .u{font-size:19px;color:var(--ink2)}
+.pick{display:flex;gap:16px}
+.pk{flex:1;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+.pk.cur{border-color:var(--mag);box-shadow:0 0 0 2px rgba(226,140,255,.35)}
+.pk h3{margin:0;font-size:28px}
+.pk p{font-size:20px;color:var(--ink2)}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(5,5,7,.95),rgba(5,5,7,0));direction:rtl;z-index:5;flex-wrap:wrap}
+#bar button{font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1px solid var(--line);background:#1B1922;color:var(--ink)}
+#bar .nx{background:var(--grad);border:0;color:#fff}
+#bar button[aria-pressed="true"]{background:#3B1A55;border-color:var(--mag)}
+#bar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#bar .sp{flex:1}
+#pg{font-family:var(--f-num);font-size:14px;color:var(--ink3)}
+#prog{position:fixed;top:0;right:0;height:3px;background:var(--grad);z-index:6;transition:width .4s}
+@media (prefers-reduced-motion:reduce){.on *{animation:none!important}}
+</style>
+<style>
+.u2{font-size:20px;color:var(--ink2)}
+.card .big,.stat .big{text-align:right}
+.ln .v,.ln .d{text-align:right}
+.rt b{direction:ltr}
+.cmp .ln.fit{grid-template-columns:1fr 150px 160px 160px 160px;padding:8px 12px;font-size:22px}
+.cmp .ln.fit .v{font-size:23px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .flag{font-size:16px;padding:3px 12px}
+.co-btn .tag{font-style:normal;font-size:14px;font-weight:700;color:var(--ok);margin-inline-start:6px}
+.co-btn.rec{border-color:rgba(95,224,160,.45)}
+.kpi3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.kpi3 .card{gap:8px}
+.kpi3 .big{font-size:80px}
+.unit{font-size:20px;color:var(--ink3)}
+.flag{font-size:18px;font-weight:700;border-radius:999px;padding:4px 14px;align-self:flex-start}
+.flag.r{background:rgba(255,138,138,.15);color:var(--bad)}
+.flag.g{background:rgba(95,224,160,.14);color:var(--ok)}
+.flag.o{background:rgba(253,186,116,.14);color:var(--org)}
+.mit{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mit .card{padding:24px}
+.mit .card h3{font-size:24px}
+.mit .card p{font-size:19px}
+.cmp .ln.mk{grid-template-columns:1fr 170px 190px 210px;padding:5px 12px;font-size:21px}
+.cmp .ln.mk .v{font-size:22px}
+.ask{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ask .card{padding:24px;gap:8px}
+.ask .card h3{font-size:24px}
+.ask .card p{font-size:19px}
+</style>
+
+<div id="prog"></div>
+<div id="stage"></div>
+
+<div id="bar">
+  <button type="button" id="prev">السابق</button>
+  <button type="button" class="nx" id="next">التالي</button>
+  <span id="pg"></span>
+  <span class="sp"></span>
+  <select id="co" aria-label="اختر الشركة"></select>
+  <button type="button" id="replay">إعادة الحركة</button>
+  <button type="button" id="fs">ملء الشاشة</button>
+</div>
+
+<script>
+(function(){
+/* Audited FY2025, SAR million (Tadawul). Payables, current assets and liabilities outside Othaim and BinDawood come from a data aggregator. */
+const CO={
+  bindawood:{n:'بن داود',to:'لبن داود',sec:'rt',b2b:false,item:'مشترياته',price:'2,000',rev:6348.0,cogs:4182.2,ap:1395.2,cash:284.7,ca:2247.5,cl:1917.3,ni:269.9},
+  dawaa:{n:'الدواء',to:'للدواء',sec:'ph',b2b:false,item:'أدويته ومستلزماته',price:'800',rev:6736.2,cogs:4363.1,ap:995.8,cash:71.2,ca:2461.0,cl:2029.0,ni:321.8},
+  farm:{n:'أسواق المزرعة',to:'لأسواق المزرعة',sec:'rt',b2b:false,item:'مشترياته',price:'2,000',rev:1780.2,cogs:1179.8,ap:281.6,cash:15.7,ca:1144.0,cl:1013.0,ni:24.7},
+  nahdi:{n:'النهدي',to:'للنهدي',sec:'ph',b2b:false,item:'أدويته ومستلزماته',price:'800',rev:10213.2,cogs:6407.6,ap:1419.0,cash:554.4,ca:3299.0,cl:2148.0,ni:830.7},
+  munajem:{n:'المنجم',to:'للمنجم',sec:'rt',b2b:false,item:'مشترياته',price:'2,000',rev:3341.2,cogs:2810.3,ap:450.2,cash:22.2,ca:1258.0,cl:902.9,ni:159.9},
+  niceone:{n:'نايس ون',to:'لنايس ون',sec:'rt',b2b:false,item:'مشترياته',price:'2,000',rev:1016.7,cogs:771.6,ap:158.6,cash:135.3,ca:477.5,cl:222.5,ni:3.0},
+  jarir:{n:'جرير',to:'لجرير',sec:'rt',b2b:false,item:'لابتوب',price:'5,000',rev:11365.2,cogs:9949.0,ap:1224.0,cash:271.0,ca:2523.0,cl:1837.0,ni:1049.2},
+  extra:{n:'إكسترا',to:'لإكسترا',sec:'rt',b2b:false,item:'مشترياته',price:'2,000',rev:7446.1,cogs:5655.5,ap:756.2,cash:201.4,ca:3454.0,cl:1894.0,ni:497.0},
+  afg:{n:'إيه إف جي (الفطيم)',to:'لإيه إف جي (الفطيم)',sec:'rt',b2b:false,item:'مشترياته',price:'2,000',rev:5103.9,cogs:4524.3,ap:537.5,cash:244.0,ca:1024.0,cl:2574.0,ni:-505.5},
+  alsaif:{n:'السيف غاليري',to:'للسيف غاليري',sec:'rt',b2b:false,item:'مشترياته',price:'2,000',rev:758.8,cogs:580.9,ap:55.7,cash:25.9,ca:431.3,cl:114.5,ni:58.0},
+  building:{n:'محطة البناء',to:'لمحطة البناء',sec:'rt',b2b:false,item:'مشترياته',price:'2,000',rev:400.0,cogs:189.2,ap:16.5,cash:65.3,ca:279.7,cl:76.2,ni:50.5},
+  savola:{n:'صافولا',to:'لصافولا',sec:'rt',b2b:false,item:'مشترياته',price:'2,000',rev:26081.1,cogs:20992.2,ap:3916.0,cash:842.7,ca:8874.0,cl:9544.0,ni:874.5},
+  almarai:{n:'المراعي',to:'للمراعي',sec:'rt',b2b:false,item:'مشترياته',price:'2,000',rev:22064.9,cogs:15177.1,ap:1753.0,cash:523.0,ca:9392.0,cl:6392.0,ni:2456.7},
+  habib:{n:'د. سليمان الحبيب',to:'لد. سليمان الحبيب',sec:'hc',b2b:false,item:'علاجه',price:'6,000',rev:13706.9,cogs:9499.9,ap:1693.0,cash:2281.6,ca:5427.0,cl:4719.0,ni:2401.5},
+  mouwasat:{n:'المواساة',to:'للمواساة',sec:'hc',b2b:false,item:'علاجه',price:'6,000',rev:3222.6,cogs:1861.1,ap:318.9,cash:497.5,ca:1738.0,cl:999.5,ni:822.0},
+  meahco:{n:'السعودي الألماني',to:'للسعودي الألماني',sec:'hc',b2b:false,item:'علاجه',price:'6,000',rev:3102.6,cogs:1942.6,ap:255.1,cash:26.3,ca:2256.0,cl:1457.0,ni:301.9},
+  catrion:{n:'كاتريون للتموين',to:'لكاتريون للتموين',sec:'hc',b2b:false,item:'علاجه',price:'6,000',rev:2441.0,cogs:1749.2,ap:273.9,cash:398.5,ca:1657.0,cl:925.3,ni:313.6},
+  stc:{n:'stc',to:'لstc',sec:'tc',b2b:false,item:'جوال',price:'4,000',rev:77819.0,cogs:40119.0,ap:7453.0,cash:13376.1,ca:58016.0,cl:40173.0,ni:14828.0},
+  zain:{n:'زين السعودية',to:'لزين السعودية',sec:'tc',b2b:false,item:'جوال',price:'4,000',rev:10983.0,cogs:4409.0,ap:2691.0,cash:950.6,ca:8142.0,cl:6366.0,ni:603.5},
+  solutions:{n:'حلول من stc',to:'لحلول من stc',sec:'tc',b2b:true,item:'جوال',price:'4,000',rev:12730.0,cogs:10052.0,ap:1645.0,cash:1749.0,ca:10745.0,cl:7020.0,ni:1502.5},
+  babtain:{n:'البابطين للطاقة والاتصالات',to:'للبابطين للطاقة والاتصالات',sec:'in',b2b:true,item:'تذكرة سفر',price:'3,000',rev:2857.0,cogs:2164.0,ap:221.4,cash:150.7,ca:2338.0,cl:1471.0,ni:453.1},
+  scement:{n:'أسمنت السعودية',to:'لأسمنت السعودية',sec:'in',b2b:true,item:'تذكرة سفر',price:'3,000',rev:1671.2,cogs:1068.2,ap:71.5,cash:44.0,ca:1146.0,cl:687.5,ni:363.7},
+  sal:{n:'سال للخدمات اللوجستية',to:'لسال للخدمات اللوجستية',sec:'in',b2b:true,item:'تذكرة سفر',price:'3,000',rev:1708.4,cogs:746.1,ap:119.0,cash:1542.1,ca:2053.0,cl:515.9,ni:697.9},
+  flynas:{n:'طيران ناس',to:'لطيران ناس',sec:'in',b2b:false,item:'تذكرة سفر',price:'3,000',rev:7844.3,cogs:6361.2,ap:811.5,cash:4143.0,ca:4916.0,cl:4106.0,ni:-527.0},
+  spimaco:{n:'سبيماكو الدوائية',to:'لسبيماكو الدوائية',sec:'ph',b2b:true,item:'أدويته ومستلزماته',price:'800',rev:1706.7,cogs:874.1,ap:373.7,cash:203.9,ca:2376.0,cl:1860.0,ni:184.4},
+  avalon:{n:'أفالون فارما',to:'لأفالون فارما',sec:'ph',b2b:true,item:'أدويته ومستلزماته',price:'800',rev:460.5,cogs:173.6,ap:44.0,cash:26.6,ca:413.3,cl:132.0,ni:97.0},
+  jamjoom:{n:'جمجوم فارما',to:'لجمجوم فارما',sec:'ph',b2b:true,item:'أدويته ومستلزماته',price:'800',rev:1500.6,cogs:561.8,ap:40.8,cash:357.6,ca:1241.0,cl:224.6,ni:463.8},
+  othaim:{n:'العثيم',to:'للعثيم',sec:'rt',b2b:false,item:'مشتريات الشهر',price:'2,000',rev:11088.8,cogs:8625.1,ap:2440.0,cash:101.4,ca:2177.0,cl:3819.0,ni:250.1}
+};
+
+const KIND={rt:'تجزئة',ph:'أدوية وصيدليات',hc:'رعاية صحية',tc:'اتصالات',in:'صناعة وخدمات'};
+/* Tamara Finance Company, audited FY2025 (PwC), SAR million */
+const TAM={rev:1347.9,mrev:1031.9,ni:193.3,eq:555.6,payM:470,lines:4453,cof:.083,tax:.191};
+/* Assumptions */
+const A={bnpl:.10,inc:.30,mdr:.04,disc:.01,share:.30,buf:30,yld:.05,rate:.15,fee:.025,ecl:.005,ops:15,cap:100};
+function model(c){
+  const gm=(c.rev-c.cogs)/c.rev, dpo=c.ap/c.cogs*365, vol=c.b2b?0:c.rev*A.bnpl, incS=vol*A.inc, incGP=incS*gm;
+  const mdrFull=vol*A.mdr, mdrNet=vol*(A.mdr-A.disc), front=incGP-mdrFull, disc=vol*A.disc;
+  const cashAdd=c.cogs/365*A.buf*A.share, yld=cashAdd*A.yld, total=incGP-mdrNet+yld;
+  const V=c.cogs*A.share, apTam=c.ap*A.share+cashAdd, apSup=c.ap*(1-A.share);
+  const bal=V*(dpo+A.buf)/365, tProf=bal*A.rate, tFee=V*A.fee, tCof=bal*TAM.cof, tEcl=bal*A.ecl;
+  const tPre=tProf+tFee-tCof-tEcl-A.ops-disc, tNet=tPre*(1-TAM.tax);
+  const light=tFee-A.ops;
+  const supCost=A.rate*(dpo+A.buf)/365+A.fee, supApr=supCost*365/dpo;
+  return {gm,dpo,vol,incS,incGP,mdrFull,mdrNet,front,disc,cashAdd,yld,total,V,apTam,apSup,ap2:c.ap+cashAdd,
+    dpo2:dpo+A.buf*A.share, cr1:c.ca/c.cl, cr2:(c.ca+cashAdd)/(c.cl+cashAdd),
+    cashr1:c.cash/c.cl, cashr2:(c.cash+cashAdd)/(c.cl+cashAdd), cash2:c.cash+cashAdd, ni2:c.ni+total,
+    bal,tProf,tFee,tCof,tEcl,tPre,tNet,light,supCost,supApr,expEq:bal/TAM.eq, setoff:vol/12/bal};
+}
+const f0=n=>Math.round(n).toLocaleString('en-US');
+const f1=n=>(Math.round(n*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+const N=x=>`<span class="num">${x}</span>`;
+const sg=n=>(n<0?'−':'+')+f1(Math.abs(n));
+const BIG=x=>Math.abs(x)>=1000?{v:(x/1000).toFixed(1),u:'مليار ريال',d:1}:{v:Math.round(x),u:'مليون ريال',d:0};
+const VERIFY={zain:1};
+function fitOf(k){const c=CO[k],M=model(c);const cr=M.cr1;
+  const t=[['يبيع للأفراد، والتقسيط له مكان',!c.b2b],['سيولة مريحة (نسبة تداول 1.1 أو أكثر)',cr>=1.1],['رابح',c.ni>0],['يسدد لموردينه بعد 60 يوم أو أكثر',M.dpo>=60],['الرصيد الكامل أقل من 150% من حقوق ملكية تمارا',M.expEq<=1.5],['تمارا تكسب منه بعد التكاليف',M.tPre>0],['أرقامه موثوقة',!VERIFY[k]]];
+  return {t,ok:t.every(x=>x[1]),M};}
+const pc=n=>Math.round(n*100)+'%';
+
+function bigNum(x,cls){const b=BIG(x);return `<span class="big ${cls||''}" data-count="${b.v}" data-dec="${b.d}">${b.d?b.v:f0(b.v)}</span><p class="unit">${b.u}</p>`;}
+function slides(key){
+  const c=CO[key], M=model(c), FT=fitOf(key);
+  c.kind=KIND[c.sec];
+  const pctNI=v=>c.ni>0?'+'+Math.round(v/c.ni*100)+'%':'—';
+  const wmax=Math.max(M.incGP,M.mdrFull,1), H=v=>Math.max(14,Math.abs(v)/wmax*300);
+  const bmax=Math.max(M.ap2,M.cash2)*1.08, W=v=>(v/bmax*100).toFixed(1)+'%';
+  const tmax=M.dpo+A.buf, T=v=>(v/tmax*100).toFixed(1)+'%';
+  const crUp=M.cr2>M.cr1, weak=M.cr1<1;
+  const tNI2=TAM.ni+M.tNet;
+  const ALL=Object.keys(CO).map(k=>({k,c:CO[k],M:model(CO[k])}));
+  const REC=Object.keys(CO).map(k=>({k,F:fitOf(k),M:model(CO[k])})).filter(x=>x.F.ok).sort((a,b)=>b.M.tPre-a.M.tPre);
+  const sumPre=ALL.reduce((s,x)=>s+x.M.tPre,0), sumBal=ALL.reduce((s,x)=>s+x.M.bal,0);
+  return `
+<section class="slide" data-t="الغلاف" style="justify-content:center">
+  <div class="glow"></div>
+  <div class="a" style="--i:0"><span class="wm" style="font-size:110px">TEN<span class="cap"><i></i></span>R</span> <span class="lead" style="font-size:40px">من تمارا</span></div>
+  <h1 class="a" style="--i:1">تمارا رقمنت دفتر الحارة،<br><span class="m">وتينور يرقمن الدفتر الثاني</span></h1>
+  <p class="lead a" style="--i:2">دفتر الزبائن هو الـ <span class="en">Receivables</span>، وتمارا شالته عن التاجر. دفتر المورد هو الـ <span class="en">Payables</span>، وتينور يشيله. كذا التاجر يرتبط فيكم من الجهتين، وتفتحون إيراد تمويل جديد.</p>
+</section>
+
+<section class="slide" data-t="الدفترين">
+  <p class="kick a" style="--i:0">من وين بدأت تمارا</p>
+  <h2 class="a" style="--i:1">راعي البقالة كان عنده دفترين، وتمارا رقمنت واحد منهم بس</h2>
+  <div class="row">
+    <div class="card a" style="--i:2"><p class="small">الدفتر الأول · دفتر الزبائن · <span class="en">Receivables</span></p><h3>أهل الحارة ياخذون ويسددون آخر الشهر</h3><p>راعي البقالة والمغسلة يعرف بيوت الحارة وأسماء اللي فيها، فيعطيهم بالدفتر. هذي الفكرة اللي بدأت منها تمارا: نفس الثقة، بس رقمية، والدين عند تمارا مو عند التاجر.</p></div>
+    <div class="card a" style="--i:3"><p class="small">الدفتر الثاني · دفتر المورد · <span class="en">Payables</span></p><h3>نفس راعي البقالة ياخذ من المورد ويسدد بعدين</h3><p>المورد يعطيه بضاعة اليوم ويصبر عليه، لأنه يعرفه. عند التاجر الكبير هالدفتر بالمليارات، والمورد ينتظر شهور، وما فيه جهة تحوّل ثقته بالتاجر لفلوس اليوم.</p></div>
+  </div>
+  <div class="lesson a" style="--i:4"><b>تينور هو الدفتر الثاني رقمي.</b> التاجر يأكد فاتورة المورد ويتنازل عنها، والممول يدفع للمورد اليوم على ثقة التاجر، مثل ما راعي البقالة يعطي على ثقة الجيران.</div>
+</section>
+
+<section class="slide" data-t="تمارا اليوم">
+  <p class="kick a" style="--i:0">تمارا اليوم · القوائم المدققة 2025</p>
+  <h2 class="a" style="--i:1">نمو قوي، لكن أغلب الإيراد معلّق بعمولة التاجر</h2>
+  <div class="kpi3">
+    <div class="card a" style="--i:2"><span class="big" data-count="1.35" data-dec="2">1.35</span><p>مليار ريال إيرادات، تقريبًا ضعف <span class="num">2024</span></p></div>
+    <div class="card a" style="--i:3"><span class="big o" data-count="77">77</span><p><span class="unit">%</span> من الإيراد عمولة تجار (<span class="num">1,032</span> مليون)</p></div>
+    <div class="card a" style="--i:4"><span class="big g" data-count="193">193</span><p>مليون ريال صافي ربح، بعد خسارة <span class="num">130</span> مليون في <span class="num">2024</span></p></div>
+  </div>
+  <div class="lesson a" style="--i:5"><b>السؤال:</b> التاجر الكبير هامشه ضيق ويفاوض على العمولة كل سنة. كيف تحمون هالبند، وتضيفون إيراد ما يعتمد على العمولة؟</div>
+</section>
+
+<section class="slide" data-t="فكرة تينور">
+  <p class="kick a" style="--i:0">فكرة تينور · الدفتر الثاني</p>
+  <h2 class="a" style="--i:1">موردين التاجر ينتظرون فلوسهم شهور، والبنك ما يقدر يتأكد من فواتيرهم</h2>
+  <div class="row">
+    <div class="card a" style="--i:2"><p class="small">المشكلة</p><h3>فاتورة خاصة بدون جهة تتحقق منها</h3><p>فواتير الحكومة لها منصة اعتماد، وفواتير الشركات الخاصة ما لها. والمورد ما يطلب من عميله الكبير يأكد فاتورته، خوفًا على العلاقة.</p></div>
+    <div class="card a" style="--i:3"><p class="small">الحل</p><h3>التاجر يأكد ويتنازل بشكل روتيني</h3><p>التاجر يأكد فواتير موردينه على تينور، والمفوّض بالتوقيع يتنازل عنها. الممول يدفع للمورد اليوم، والتاجر يسدد بعد الاستحقاق بـ<span class="num">30</span> يوم.</p></div>
+    <div class="card a" style="--i:4"><p class="small">دور تينور</p><h3>طبقة ثقة، مو جهة تمويل</h3><p>يتحقق من الفاتورة والمفوّض، ويسجّل التنازل، ويمنع تمويل نفس الفاتورة مرتين. ما يقرض ولا يمسك فلوس.</p></div>
+  </div>
+  <div class="lesson a" style="--i:5"><b>الخطر يصير على التاجر الكبير، مو على المورد الصغير.</b> عشان كذا الممول يقدر يدفع اليوم بدون دراسة ائتمانية على المورد.</div>
+</section>
+
+<section class="slide" data-t="ليش تمارا">
+  <p class="kick a" style="--i:0">ليش نبدأ تحت مظلة تمارا</p>
+  <h2 class="a" style="--i:1">تمارا عندها الثلاث أشياء اللي يحتاجها تينور</h2>
+  <div class="row">
+    <div class="card a" style="--i:2"><h3>١ · العلاقة مع التاجر الكبير</h3><p>أنتم أصحاب الدفتر الأول، والتجار مربوطين فيكم من جهة البيع. ندخل بالدفتر الثاني من نفس الباب بدل ما نبني العلاقة من الصفر.</p></div>
+    <div class="card a" style="--i:3"><span class="big m" style="font-size:64px">470</span><h3>٢ · فلوس تمر للتاجر كل يوم</h3><p>مليون ريال مستحقة للتجار في قوائمكم. لو تأخر التاجر في سداد فاتورة مورد، تقدرون تخصمونها من تحويلاته بنص في العقد.</p></div>
+    <div class="card a" style="--i:4"><span class="big" style="font-size:64px">4.45</span><h3>٣ · تمويل وائتمان</h3><p>مليار ريال خطوط تمويل، وخبرة في الائتمان والتحصيل. وتينور يجيب محرك التأكيد والتنازل.</p></div>
+  </div>
+  <p class="small a" style="--i:5">المصدر: القوائم المالية المدققة لشركة تمارا للتمويل لسنة <span class="num">2025</span>.</p>
+</section>
+
+<section class="slide" data-t="مين يناسب">
+  <p class="kick a" style="--i:0">مو كل تاجر يناسب</p>
+  <h2 class="a" style="--i:1">نبدأ بالتاجر اللي يقنع تمارا: يبيع للأفراد، سيولته مريحة، ومدة سداده طويلة</h2>
+  <div class="stmt a cmp" style="--i:2;flex:none;padding:14px 26px;gap:0">
+    <div class="ln fit" style="font-weight:600"><span>المرشحين · مليون ريال</span><span class="v">أيام السداد</span><span class="v">نسبة التداول</span><span class="v">صافي ربحه</span><span class="v">ربح تمارا</span></div>
+    ${REC.map((x,i)=>`<div class="ln fit ${x.k===key?'hl':''}" style="--i:${i}"><span>${CO[x.k].n} <span class="small">· ${KIND[CO[x.k].sec]}</span></span><span class="v">${f0(x.M.dpo)}</span><span class="v g">${x.M.cr1.toFixed(2)}</span><span class="v">${f0(CO[x.k].ni)}</span><span class="v g">+${f0(x.M.tPre)}</span></div>`).join('')}
+  </div>
+  <div class="row a" style="--i:4">
+    <div class="card" style="padding:22px"><h3 style="font-size:24px">الشروط</h3><p style="font-size:19px">يبيع للأفراد · نسبة تداول ${N('1.1')}+ · رابح · يسدد بعد ${N(60)}+ يوم · الرصيد أقل من ${N('150%')} من حقوق ملكية تمارا · تمارا تكسب منه.</p></div>
+    <div class="card" style="padding:22px"><h3 style="font-size:24px">ليش مو العثيم وصافولا وstc؟</h3><p style="font-size:19px">العثيم نسبة تداوله ${N('0.57')}، وصافولا ${N('0.93')}، يعني سيولة ضيقة. وstc رصيدها أكبر من حقوق ملكية تمارا ${N('5')} مرات. وزين رقمها يحتاج تحقق.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-t="اختر التاجر">
+  <p class="kick a" style="--i:0">نأخذ تاجر حقيقي</p>
+  <h2 class="a" style="--i:1">على قوائم أي تاجر نمشي القصة؟</h2>
+  <p class="small a" style="--i:2">المرشحين أول، وبعدهم باقي الشركات مرتبة من أطول مدة سداد. تقدر تجرب أي شركة وتشوف ليش ما تقنع.</p>
+  <div class="grid a" style="--i:3">${Object.keys(CO).map(k=>({k,d:model(CO[k]).dpo,ok:fitOf(k).ok})).sort((x,y)=>(y.ok-x.ok)||(y.d-x.d)).map(x=>`<button type="button" class="co-btn ${x.k===key?'cur':''} ${x.ok?'rec':''}" data-pick="${x.k}"><b>${CO[x.k].n}${x.ok?' <i class="tag">مرشح ✓</i>':''}</b><span>${KIND[CO[x.k].sec]} · <span class="num">${Math.round(x.d)}</span> يوم</span></button>`).join('')}</div>
+</section>
+
+<section class="slide" data-t="${c.n}">
+  <p class="kick a" style="--i:0">التاجر · القوائم المدققة 2025</p>
+  <h2 class="a" style="--i:1">هذا ${c.n}: ${c.kind}، ويسدد لموردينه بعد ${N(Math.round(M.dpo))} يوم</h2>
+  <div class="chips a" style="--i:1">${FT.t.map(x=>`<span class="flag ${x[1]?'g':'r'}">${x[1]?'✓':'✗'} ${x[0]}</span>`).join('')}</div>
+  <div class="kpi3">
+    <div class="card a" style="--i:2"><p>المبيعات</p>${bigNum(c.rev)}</div>
+    <div class="card a" style="--i:3"><p>هامش الربح الإجمالي</p><span class="big o" data-count="${(M.gm*100).toFixed(1)}" data-dec="1">${(M.gm*100).toFixed(1)}</span><p class="unit">% من المبيعات</p></div>
+    <div class="card a" style="--i:4"><p>الـ <span class="en">Payables</span> للموردين</p>${bigNum(c.ap,'m')}</div>
+  </div>
+  <div class="flow a" style="--i:5"><svg viewBox="0 0 1400 200" aria-label="العملاء يشترون من التاجر، والتاجر يشتري من الموردين">
+    <path class="path dash" d="M1060 110 L840 110" stroke="#E28CFF"/><path class="path dash" d="M560 110 L340 110" stroke="#E28CFF"/>
+    <text class="lbl" x="950" y="90" text-anchor="middle" fill="#E28CFF">يشتري</text><text class="lbl" x="450" y="90" text-anchor="middle" fill="#E28CFF">يورّد</text>
+    <g class="nd"><rect x="1060" y="65" width="230" height="90" rx="20"/><text x="1175" y="105" text-anchor="middle">العملاء</text><text class="s" x="1175" y="135" text-anchor="middle">تمارا هنا اليوم</text></g>
+    <g class="nd hot"><rect x="585" y="65" width="230" height="90" rx="20"/><text x="700" y="105" text-anchor="middle">${c.n}</text><text class="s" x="700" y="135" text-anchor="middle">التاجر</text></g>
+    <g class="nd"><rect x="110" y="65" width="230" height="90" rx="20"/><text x="225" y="105" text-anchor="middle">الموردين</text><text class="s" x="225" y="135" text-anchor="middle">تينور هنا</text></g>
+  </svg></div>
+</section>
+
+${c.b2b?`<section class="slide" data-t="العميل">
+  <p class="kick a" style="--i:0">جهة الـ <span class="en">Receivables</span></p>
+  <h2 class="a" style="--i:1">${c.n} يبيع لشركات، مو للمستهلك</h2>
+  <p class="lead a" style="--i:2">تمارا تقسّط للأفراد، فما لها دور من قدّام عند ${c.n}. الفرصة هنا كلها من جهة الـ <span class="en">Payables</span> عن طريق تينور، وهذا يفتح لتمارا تجار ما تقدر توصلهم اليوم.</p>
+</section>`:`<section class="slide" data-t="العميل">
+  <p class="kick a" style="--i:0">جهة الـ <span class="en">Receivables</span> · اللي تسويه تمارا اليوم</p>
+  <h2 class="a" style="--i:1">أبو فهد يبي ${c.item} بـ${N(c.price)} ريال، ويقسّطها مع تمارا</h2>
+  <div class="flow a" style="--i:2"><svg viewBox="0 0 1400 300" aria-label="أبو فهد يقسط لتمارا، وتمارا تدفع للتاجر اليوم">
+    <path class="path draw dash" style="--i:0" pathLength="1" d="M1060 230 L840 230" stroke="#E28CFF"/>
+    <path id="p32" class="path draw" style="--i:1" pathLength="1" d="M590 100 C640 160 660 190 680 200" stroke="#FDBA74"/>
+    <path id="p33" class="path draw" style="--i:2" pathLength="1" d="M1175 185 C1175 110 1000 60 810 60" stroke="#FDBA74"/>
+    <text class="lbl lblin" style="--i:0" x="950" y="212" text-anchor="middle" fill="#E28CFF">ياخذ مشترياته</text>
+    <text class="lbl lblin" style="--i:1" x="440" y="150" text-anchor="middle" fill="#FDBA74">القيمة كاملة اليوم ناقص العمولة</text>
+    <text class="lbl lblin" style="--i:2" x="1110" y="95" text-anchor="middle" fill="#FDBA74">4 أقساط</text>
+    <circle r="9" fill="#FDBA74"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p32"/></animateMotion></circle>
+    <circle r="9" fill="#FDBA74"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p33"/></animateMotion></circle>
+    <g class="nd hot"><rect x="1060" y="185" width="230" height="90" rx="20"/><text x="1175" y="225" text-anchor="middle">أبو فهد</text><text class="s" x="1175" y="255" text-anchor="middle">العميل</text></g>
+    <g class="nd hot"><rect x="585" y="185" width="230" height="90" rx="20"/><text x="700" y="225" text-anchor="middle">${c.n}</text><text class="s" x="700" y="255" text-anchor="middle">التاجر</text></g>
+    <g class="nd hot"><rect x="585" y="20" width="230" height="80" rx="20"/><text x="700" y="70" text-anchor="middle">تمارا</text></g>
+  </svg></div>
+  <div class="row" style="align-items:stretch">
+    <div class="stmt a" style="--i:3">
+      <h3>${c.to} بالسنة <small>مليون ريال · افتراض: ${N('10%')} من المبيعات بالتقسيط</small></h3>
+      <div class="ln hl" style="--i:3"><span>مبيعات بالتقسيط، والنقد يدخل اليوم</span><span class="v g">${f0(M.vol)}</span><span class="d g">كاش</span></div>
+      <div class="ln"><span>منها مبيعات ما كانت بتصير بدون تقسيط (${N('30%')})</span><span class="v g">${f0(M.incS)}</span><span class="d"></span></div>
+    </div>
+    <div class="lesson a" style="--i:5;flex:1"><b>هذا الدفتر الأول بعد ما صار رقمي:</b> ${c.n} يبيع بالتقسيط بدون ما يسجّل دين على العملاء ولا يتحمل تعثرهم. الدين عندكم، وهو ياخذ كاش.</div>
+  </div>
+</section>
+
+<section class="slide" data-t="العمولة">
+  <p class="kick a" style="--i:0">ليش التاجر يفاوض على العمولة</p>
+  <h2 class="a" style="--i:1">${M.front<0?'التقسيط زاد المبيعات، لكن العمولة أكلت الربح الإضافي كله':'التقسيط زاد الربح، لكن العمولة أكلت '+N(pc(M.mdrFull/M.incGP))+' منه'}</h2>
+  <div class="a" style="--i:2">
+    <div class="wf">
+      <div class="wcol"><span class="val g">+${f1(M.incGP)}</span><div class="blk" style="--i:0;height:${H(M.incGP)}px;background:var(--ok)"></div></div>
+      <div class="wcol"><span class="val r">−${f1(M.mdrFull)}</span><div class="blk" style="--i:1;height:${H(M.mdrFull)}px;background:var(--bad)"></div></div>
+      <div class="wcol"><span class="val ${M.front<0?'r':'g'}">${sg(M.front)}</span><div class="blk" style="--i:2;height:${H(M.front)}px;background:${M.front<0?'var(--bad)':'var(--ok)'}"></div></div>
+    </div>
+    <div class="wcap"><span>ربح إجمالي من المبيعات الإضافية</span><span>عمولة ${N('4%')} على كل التقسيط</span><span>صافي الأثر على ربح ${c.n}</span></div>
+  </div>
+  <div class="lesson a" style="--i:4">بالمليون ريال سنويًا. هامش ${c.n} ${N((M.gm*100).toFixed(1)+'%')}، <b>فكل نقطة عمولة يحسبها عليكم.</b> تينور يعطيه سبب يقبلها.</div>
+</section>`}
+
+<section class="slide" data-t="المورد">
+  <p class="kick a" style="--i:0">الدفتر الثاني · جهة الـ <span class="en">Payables</span> · اللي يضيفه تينور</p>
+  <h2 class="a" style="--i:1">مؤسسة النخلة ورّدت ${c.to}، وتنتظر فلوسها ${N(Math.round(M.dpo))} يوم</h2>
+  <div class="tl a" style="--i:2">
+    <div class="tlr"><span>اليوم: المورد ينتظر</span><div class="tlt"><div class="seg" style="--i:0;left:0;width:${T(M.dpo)};background:#5A5560">ينتظر ${Math.round(M.dpo)} يوم</div></div></div>
+    <div class="tlr"><span>مع تينور: المورد</span><div class="tlt"><div class="seg" style="--i:1;left:0;width:9%;background:var(--ok)">اليوم</div></div></div>
+    <div class="tlr"><span>مع تينور: ${c.n}</span><div class="tlt"><div class="seg" style="--i:2;left:0;width:100%;background:linear-gradient(90deg,#B600A8,#7621B0)">يسدد لتمارا بعد ${Math.round(M.dpo+A.buf)} يوم</div></div></div>
+  </div>
+  <div class="row">
+    <div class="card a" style="--i:4"><h3>١ · التنازل</h3><p>${c.n} يأكد الفاتورة، والمفوّض بالتوقيع يتنازل عنها لتمارا.</p></div>
+    <div class="card a" style="--i:5"><h3>٢ · الصرف</h3><p>تمارا تدفع للنخلة اليوم، بدون دراسة ائتمانية عليها.</p></div>
+    <div class="card a" style="--i:6"><h3>٣ · السداد</h3><p>${c.n} يسدد لتمارا بعد الاستحقاق بـ${N(30)} يوم زيادة.</p></div>
+  </div>
+  <p class="small a" style="--i:7">افتراض: ${N('30%')} من مشتريات ${c.n} تمر عبر تينور.</p>
+</section>
+
+<section class="slide" data-t="الـ Payables">
+  <p class="kick a" style="--i:0">المركز المالي ${c.to}</p>
+  <h2 class="a" style="--i:1">الـ <span class="en">Payables</span> تطول، والنقد يزيد بنفس المبلغ</h2>
+  <div class="stmt a" style="--i:2;gap:26px;flex:none;padding:36px 30px">
+    <h3 style="margin:0">مليون ريال</h3>
+    <div class="hbar"><span>النقد قبل</span><div class="track"><i class="c-base" style="--i:0;width:${W(c.cash)}"></i></div><span class="num">${f0(c.cash)}</span></div>
+    <div class="hbar"><span>النقد بعد</span><div class="track"><i class="c-cash" style="--i:1;width:${W(M.cash2)}"></i></div><span class="num g">${f0(M.cash2)}</span></div>
+    <div class="hbar"><span><span class="en">Payables</span> قبل</span><div class="track"><i class="c-base" style="--i:2;width:${W(c.ap)}"></i></div><span class="num">${f0(c.ap)}</span></div>
+    <div class="hbar"><span><span class="en">Payables</span> بعد</span><div class="track"><i class="c-sup" style="--i:3;width:${W(M.apSup)}"></i><i class="c-tam" style="--i:4;width:${W(M.apTam)}"></i></div><span class="num">${f0(M.ap2)}</span></div>
+    <p class="small">رمادي: للموردين ${N(f0(M.apSup))} · بنفسجي: لتمارا عبر تينور ${N(f0(M.apTam))}</p>
+  </div>
+  <div class="rts">
+    <div class="rt a" style="--i:5"><small>أيام السداد للموردين</small><b>${Math.round(M.dpo)} → <span class="m">${Math.round(M.dpo2)}</span></b> <span class="u">يوم</span></div>
+    <div class="rt a" style="--i:6"><small>النقد ÷ الخصوم المتداولة</small><b>${M.cashr1.toFixed(2)} → <span class="g">${M.cashr2.toFixed(2)}</span></b></div>
+    <div class="rt a" style="--i:7"><small>نسبة التداول</small><b>${M.cr1.toFixed(2)} → <span class="${crUp?'g':'o'}">${M.cr2.toFixed(2)}</span></b> <span class="u">${crUp?'تتحسن':'تنزل شوي'}</span></div>
+  </div>
+</section>
+
+<section class="slide" data-t="مكسب التاجر">
+  <p class="kick a" style="--i:0">مكسب التاجر بالسنة</p>
+  <h2 class="a" style="--i:1">${c.n} يكسب من الجهتين، فيقبل العمولة بدل ما يفاوض عليها</h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="stmt a" style="--i:2;flex:1.3">
+      <h3>أثر الشراكة على ربح ${c.n} <small>مليون ريال، قبل الزكاة</small></h3>
+      <div class="ln"><span>ربح إجمالي من المبيعات الإضافية</span><span class="v g">+${f1(M.incGP)}</span><span class="d"></span></div>
+      <div class="ln hl" style="--i:1"><span>عمولة تمارا بعد خصم الحزمة (${N('3%')})</span><span class="v r">−${f1(M.mdrNet)}</span><span class="d g">+${f1(M.disc)}</span></div>
+      <div class="ln hl" style="--i:2"><span>عائد النقد اللي بقى من تينور (${N('5%')})</span><span class="v g">+${f1(M.yld)}</span><span class="d g">جديد</span></div>
+      <div class="ln tot hl" style="--i:3"><span>صافي الأثر</span><span class="v g">${sg(M.total)}</span><span class="d">${c.b2b?'':'بدونه '+N(sg(M.front))}</span></div>
+    </div>
+    <div class="a" style="--i:4;flex:1;display:flex;flex-direction:column;gap:20px">
+      <div class="rt"><small>صافي ربح ${c.n} (مليون)</small><b>${f0(c.ni)} → <span class="g">${f0(M.ni2)}</span></b> <span class="u">${N(pctNI(M.total))}</span></div>
+      <div class="rt"><small>تدفق نقدي تشغيلي إضافي</small><b class="g">+${f0(M.cashAdd)}</b> <span class="u">مرة وحدة</span></div>
+    </div>
+  </div>
+  <p class="small a" style="--i:6">خصم الحزمة: تمارا تنزّل العمولة نقطة مقابل إن التاجر يمرّر مشترياته عبر تينور. ومدقق التاجر ممكن يطلب الإفصاح عن ترتيب تمويل الموردين.</p>
+</section>
+
+<section class="slide" data-t="مكسب تمارا">
+  <p class="kick a" style="--i:0">مكسب تمارا من هذا التاجر</p>
+  <h2 class="a" style="--i:1">تاجر واحد يضيف لتمارا ${N(pctNI2())} على صافي ربحها</h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="stmt a" style="--i:2;flex:1.3">
+      <h3>إيراد جديد لتمارا <small>مليون ريال بالسنة</small></h3>
+      <div class="ln"><span>ربح تمويل الموردين (${N('15%')} على رصيد ${N(f0(M.bal))})</span><span class="v g">+${f1(M.tProf)}</span><span class="d"></span></div>
+      <div class="ln"><span>رسوم إدارية ومنصة على الموردين (${N('2.5%')})</span><span class="v g">+${f1(M.tFee)}</span><span class="d"></span></div>
+      <div class="ln"><span>تكلفة الأموال (${N('8.3%')}، نفس تكلفتكم في 2025)</span><span class="v r">−${f1(M.tCof)}</span><span class="d"></span></div>
+      <div class="ln"><span>خسائر ائتمانية (${N('0.5%')}) وتشغيل تينور</span><span class="v r">−${f1(M.tEcl+A.ops)}</span><span class="d"></span></div>
+      ${c.b2b?'':`<div class="ln"><span>خصم الحزمة على العمولة</span><span class="v r">−${f1(M.disc)}</span><span class="d"></span></div>`}
+      <div class="ln tot hl" style="--i:3"><span>صافي قبل الضريبة</span><span class="v g">${sg(M.tPre)}</span><span class="d"></span></div>
+    </div>
+    <div class="a" style="--i:4;flex:1;display:flex;flex-direction:column;gap:20px">
+      <div class="rt"><small>صافي ربح تمارا (مليون)</small><b>${f0(TAM.ni)} → <span class="g">${f0(tNI2)}</span></b></div>
+      <div class="rt"><small>رصيد تمويل قائم على هذا التاجر</small><b class="${M.expEq>1?'r':'o'}">${f0(M.bal)}</b> <span class="u">${N(pc(M.expEq))} من حقوق ملكية تمارا</span></div>
+    </div>
+  </div>
+  <p class="small a" style="--i:6">حقوق ملكية تمارا ${N(f0(TAM.eq))} مليون، وضريبة بنفس نسبة ${N(2025)}. التقدير على افتراضاتنا، والأرقام الفعلية عندكم.</p>
+</section>
+
+<section class="slide" data-t="المخاطر">
+  <p class="kick a" style="--i:0">السؤال اللي بتسأله: وش المخاطرة؟</p>
+  <h2 class="a" style="--i:1">الخطر على ${c.n}، فنبدأ بسقف ونكبر مع السداد</h2>
+  <div class="kpi3">
+    <div class="card a" style="--i:2"><p>سيولة ${c.n} (نسبة التداول)</p><span class="big ${weak?'r':'g'}" style="font-size:64px">${M.cr1.toFixed(2)}</span><span class="flag ${weak?'r':'g'}">${weak?'ضيقة: أقل من 1':'مريحة'}</span></div>
+    <div class="card a" style="--i:3"><p>الرصيد الكامل ÷ حقوق ملكية تمارا</p><span class="big ${M.expEq>1?'r':'o'}" style="font-size:64px">${pc(M.expEq)}</span><span class="flag ${M.expEq>.25?'r':'g'}">${M.expEq>.25?'أكبر من أن نبدأ فيه كامل':'في حدود المعقول'}</span></div>
+    <div class="card a" style="--i:4"><p>المورد يدفع سنويًا مقابل ${N(Math.round(M.dpo))} يوم بدري</p><span class="big o" style="font-size:64px">${pc(M.supApr)}</span><span class="flag o">${M.supApr>.2?'غالي على المورد: نراجع الرسوم':'مقبول للمورد'}</span></div>
+  </div>
+  <div class="mit">
+    <div class="card a" style="--i:5"><h3>سقف تجريبي</h3><p>نبدأ بـ${N(A.cap)} مليون (${N(pc(A.cap/TAM.eq))} من حقوق الملكية)، ونكبر مع سجل السداد.</p></div>
+    <div class="card a" style="--i:6"><h3>مقاصة من تحويلات التقسيط</h3><p>${c.b2b?'ما فيه تحويلات تقسيط لهذا التاجر، فنعتمد على السقف والضمانات.':'تحويلات التقسيط الشهرية للتاجر حوالي '+N(f0(M.vol/12))+' مليون، تخصم منها لو تأخر.'}</p></div>
+    <div class="card a" style="--i:7"><h3>تمارا تنشئ، والبنك يموّل</h3><p>لو ما تبون رأس مال: بنك شريك يموّل، وتمارا تاخذ الرسوم ${N(sg(M.light))} مليون بالسنة بدون رصيد.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-t="حجم الفرصة">
+  <p class="kick a" style="--i:0">حجم الفرصة لتمارا</p>
+  <h2 class="a" style="--i:1">${N(Object.keys(CO).length)} تاجر مدرج، و${N(f0(sumPre))} مليون ربح سنوي قبل الضريبة كسقف نظري</h2>
+  <div class="stmt a cmp" style="--i:2;flex:none;padding:14px 26px;gap:0">
+    <div class="ln mk" style="font-weight:600"><span>التاجر · مليون ريال</span><span class="v">أيام السداد</span><span class="v">رصيد تمارا</span><span class="v">ربح تمارا قبل الضريبة</span></div>
+    ${(()=>{const L=ALL.slice().sort((x,y)=>y.M.tPre-x.M.tPre);let top=L.slice(0,11);if(!top.find(x=>x.k===key))top=top.slice(0,10).concat(L.filter(x=>x.k===key));
+      return top.map((x,i)=>`<div class="ln mk ${x.k===key?'hl':''}" style="--i:${i}"><span>${L.indexOf(x)+1}. ${x.c.n}${fitOf(x.k).ok?' <span class="g" style="font-size:17px">✓ مرشح</span>':''}</span><span class="v">${f0(x.M.dpo)}</span><span class="v">${f0(x.M.bal)}</span><span class="v g">${f0(x.M.tPre)}</span></div>`).join('');})()}
+  </div>
+  <p class="small a" style="--i:4">✓ = يحقق شروط البداية. بنفس الافتراضات لكل تاجر. مجموع الأرصدة ${N(f0(sumBal))} مليون، يعني الفرصة كاملة تحتاج شركاء تمويل، ما تقدر عليها تمارا لحالها. الـ <span class="en">Payables</span> لغير العثيم وبن داود من مجمّع بيانات وتحتاج تحقق.</p>
+</section>
+
+<section class="slide" data-t="المطلوب">
+  <p class="kick a" style="--i:0">المطلوب</p>
+  <h2 class="a" style="--i:1">تجربة ${N(90)} يوم مع تاجر واحد تختارونه</h2>
+  <div class="ask">
+    <div class="card a" style="--i:2"><h3>التاجر</h3><p>تاجر كبير عندكم، مثل ${c.n}، و${N('3–5')} من موردينه.</p></div>
+    <div class="card a" style="--i:3"><h3>السقف</h3><p>${N(A.cap)} مليون ريال، أو أقل تحددونه أنتم.</p></div>
+    <div class="card a" style="--i:4"><h3>الأدوار</h3><p>تمارا: التاجر والتمويل والائتمان. تينور: التأكيد والتنازل والتشغيل.</p></div>
+    <div class="card a" style="--i:5"><h3>نقيس</h3><p>مدة الصرف للمورد، والسداد في موعده، وقبول التاجر للعمولة.</p></div>
+  </div>
+  <div class="lesson a" style="--i:6"><b>قبل البداية نحل مع فريقكم:</b> الترخيص (تراخيصكم الحالية للتمويل الاستهلاكي)، والصيغة الشرعية للتمويل، ونص المقاصة في عقد التاجر.</div>
+</section>
+
+<section class="slide" data-t="الختام" style="justify-content:center;align-items:center;text-align:center">
+  <div class="glow" style="left:350px;top:0"></div>
+  <div class="a" style="--i:0"><span class="wm" style="font-size:130px">TEN<span class="cap"><i></i></span>R</span></div>
+  <h1 class="m a" style="--i:1;font-size:72px">أمر الله من سعة</h1>
+  <p class="small a" style="--i:3;max-width:1200px">المصادر: القوائم المدققة لسنة ${N(2025)} للتجار (تداول) ولشركة تمارا للتمويل. الشراكة افتراضية، وأبو فهد ومؤسسة النخلة أمثلة. الافتراضات: ${N('10%')} من المبيعات بالتقسيط و${N('30%')} منها إضافية، عمولة ${N('4%')} تنزل إلى ${N('3%')} مع الحزمة، ${N('30%')} من المشتريات عبر تينور، بفر ${N(30)} يوم، عائد ${N('5%')} على النقد، ربح تمويل ${N('15%')}، رسوم ${N('2.5%')}، خسائر ${N('0.5%')}، تشغيل ${N(15)} مليون.</p>
+</section>`;
+  function pctNI2(){return '+'+Math.round(M.tNet/TAM.ni*100)+'%';}
+}
+
+const stage=document.getElementById('stage');
+let S=[],cur=0,co='nahdi';
+function fit(){const s=Math.min(innerWidth/1600,(innerHeight-60)/900);stage.style.transform='translate(-50%,calc(-50% - 24px)) scale('+s+')';}
+addEventListener('resize',fit);fit();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function counts(sl){sl.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now(),D=reduce?0:1300;
+  const f=t=>{const u=D?Math.min(1,(t-t0)/D):1,e=1-Math.pow(1-u,3),v=to*e;el.textContent=v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(u<1)requestAnimationFrame(f);};requestAnimationFrame(f);});}
+function build(){stage.innerHTML=slides(co);S=[...stage.querySelectorAll('.slide')];document.getElementById('co').value=co;document.title='تينور من تمارا · '+CO[co].n;}
+function show(i){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  S.forEach((s,j)=>s.classList.toggle('on',j===cur));
+  const s=S[cur];void s.offsetWidth;counts(s);
+  document.getElementById('pg').textContent=(cur+1)+' / '+S.length+' · '+s.dataset.t;
+  document.getElementById('prog').style.width=((cur+1)/S.length*100)+'%';
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===S.length-1;
+  try{history.replaceState(null,'','#'+co+'-'+(cur+1));}catch(e){}
+}
+function replay(){const s=S[cur];s.classList.remove('on');void s.offsetWidth;s.classList.add('on');counts(s);}
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('replay').onclick=replay;
+const sel=document.getElementById('co');
+Object.keys(CO).map(k=>({k,d:model(CO[k]).dpo})).sort((x,y)=>y.d-x.d).forEach(x=>{const o=document.createElement('option');o.value=x.k;o.textContent=CO[x.k].n+' · '+Math.round(x.d)+' يوم';sel.appendChild(o);});
+sel.onchange=()=>{const t=S[cur]&&S[cur].dataset.t;co=sel.value;build();show(cur);};
+document.getElementById('fs').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});}catch(e){}};
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(cur-1);}});
+stage.addEventListener('click',e=>{const pk=e.target.closest('[data-pick]');if(pk){co=pk.dataset.pick;build();show(cur+1);return;}if(e.target.closest('button'))return;const r=stage.getBoundingClientRect();show(e.clientX<r.left+r.width/2?cur+1:cur-1);});
+const m=location.hash.match(/^#(\w+)-(\d+)$/);if(m&&CO[m[1]])co=m[1];
+build();show(m?+m[2]-1:0);
+})();
+</script>

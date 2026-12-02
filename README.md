@@ -1,2 +1,3 @@
-# tenor-deck
-Tenor by Tamara - story deck (FIN 557, KSU EMFTI)
+# Tenor by Tamara
+
+Story deck: https://mansormonshaat-cmd.github.io/tenor-deck/
