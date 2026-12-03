@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+</head>
+<body>
+<title>تينور · السجل والتراخيص</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Kanit:wght@400;600;800;900&display=swap">
+<style>
+/* Layout: a 1600x900 stage scaled to the window; one chapter per slide, each animates on arrival. Slides are rendered from the chosen merchant's audited numbers. Single dark theme (Tenor identity). */
+:root{
+  color-scheme:dark;
+  --bg:#0C0C0C; --card:#16141B; --card2:#1F1C25; --ink:#EEEAF3; --ink2:rgba(238,234,243,.7); --ink3:rgba(238,234,243,.45); --line:rgba(238,234,243,.12);
+  --mag:#E28CFF; --org:#FDBA74; --blue:#9DB0FF; --ok:#5FE0A0; --bad:#FF8A8A;
+  --grad:linear-gradient(123deg,#B600A8 0%,#7621B0 55%,#BE4C00 100%);
+  --f-ar:"Alexandria",Tahoma,sans-serif; --f-num:"Kanit","Alexandria",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#050507;color:var(--ink);font-family:var(--f-ar);overflow:hidden;-webkit-font-smoothing:antialiased}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.en{font-family:var(--f-num);direction:ltr;unicode-bidi:isolate}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;background:var(--bg);overflow:hidden;direction:rtl;border-radius:6px}
+.slide{position:absolute;inset:0;padding:80px 96px;display:none;flex-direction:column;gap:28px}
+.slide.on{display:flex}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(182,0,168,.18),transparent 65%);left:-300px;top:-300px;pointer-events:none}
+.kick{font-size:22px;font-weight:600;color:var(--mag)}
+h1{margin:0;font-size:60px;font-weight:800;line-height:1.3}
+h2{margin:0;font-size:46px;font-weight:800;line-height:1.35}
+p{margin:0}
+.lead{font-size:26px;color:var(--ink2);line-height:1.7;max-width:1150px}
+.lead b{color:var(--ink)}
+.small{font-size:18px;color:var(--ink3)}
+.row{display:flex;gap:24px;align-items:stretch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{margin:0;font-size:28px}
+.card p{font-size:22px;color:var(--ink2);line-height:1.6}
+.big{font-family:var(--f-num);font-size:96px;font-weight:800;line-height:1;direction:ltr;unicode-bidi:isolate}
+.m{color:var(--mag)}.o{color:var(--org)}.g{color:var(--ok)}.r{color:var(--bad)}
+.card .big.o{color:var(--org)}.card .big.m{color:var(--mag)}
+.lesson{border-radius:22px;padding:20px 26px;background:rgba(182,0,168,.14);border:1px solid rgba(226,140,255,.35);font-size:24px;line-height:1.6;color:var(--ink)}
+.lesson b{color:#F0ABFC}
+.a{opacity:1}
+.on .a{animation:up .7s var(--ease) both;animation-delay:calc(var(--i,0) * 180ms)}
+@keyframes up{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.wm{font-family:var(--f-num);font-weight:900;direction:ltr;display:inline-flex;align-items:center;color:#fff}
+.cap{display:inline-block;position:relative;width:1.18em;height:.66em;border-radius:1em;margin:0 .03em;border:.12em solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--grad) border-box}
+.cap i{position:absolute;top:50%;left:.08em;width:.2em;height:.2em;border-radius:50%;background:var(--grad);transform:translateY(-50%)}
+.on .cap i{animation:dot 2.6s var(--ease) .6s both}
+@keyframes dot{0%{left:.08em}60%,100%{left:calc(100% - .28em)}}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:10px}
+.flow svg{display:block;width:100%;height:auto}
+.nd rect{fill:#221E29;stroke:rgba(238,234,243,.2);stroke-width:2}
+.nd.hot rect{stroke:#E28CFF;stroke-width:3}
+.nd text{font-family:Alexandria;fill:#fff;font-weight:700;font-size:26px}
+.nd text.s{fill:rgba(238,234,243,.55);font-weight:400;font-size:17px}
+.path{fill:none;stroke-width:4}
+.lbl{font-family:Alexandria;font-weight:600;font-size:20px}
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.on .draw{animation:draw 1s var(--ease) both;animation-delay:calc(var(--i,0) * 300ms + 300ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dash{stroke-dasharray:10 10}
+.on .lblin{animation:fade .5s ease both;animation-delay:calc(var(--i,0) * 300ms + 900ms)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.stmt{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 30px;display:flex;flex-direction:column;gap:4px;flex:1}
+.stmt h3{margin:0 0 8px;font-size:24px;display:flex;justify-content:space-between}
+.stmt h3 small{font-size:16px;color:var(--ink3);font-weight:400}
+.ln{display:grid;grid-template-columns:1fr 150px 130px;gap:14px;align-items:baseline;padding:10px 12px;border-radius:12px;font-size:23px}
+.ln>span:first-child{color:var(--ink2)}
+.ln .v{font-family:var(--f-num);font-weight:600;font-size:26px;direction:ltr;unicode-bidi:isolate;text-align:left}
+.ln .d{font-family:var(--f-num);font-size:20px;direction:ltr;unicode-bidi:isolate;text-align:left}
+.ln.tot{border-top:1px solid var(--line);margin-top:6px}
+.ln.tot>span:first-child{color:#fff;font-weight:700}
+.ln.hl{background:rgba(226,140,255,.14)}
+.on .ln.hl{animation:hl 1.4s ease both;animation-delay:calc(var(--i,0) * 180ms + 400ms)}
+@keyframes hl{0%{background:transparent}40%{background:rgba(226,140,255,.32)}100%{background:rgba(226,140,255,.14)}}
+.strike .v{color:var(--ink3);position:relative}
+.strike .x{position:absolute;right:0;left:0;top:55%;height:3px;background:var(--bad);transform-origin:right}
+.on .strike .x{animation:strike .6s var(--ease) both 1.4s}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hbar{display:grid;grid-template-columns:230px 1fr 170px;gap:18px;align-items:center;font-size:22px}
+.hbar>span:first-child{color:var(--ink2)}
+.track{height:34px;border-radius:12px;background:#232028;overflow:hidden;display:flex;direction:ltr}
+.track i{display:block;height:100%;transform-origin:left}
+.on .track i{animation:grow 1.2s var(--ease) both;animation-delay:calc(var(--i,0) * 250ms + 400ms)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.c-cash{background:var(--ok)}.c-sup{background:#8A8396}.c-tam{background:linear-gradient(90deg,#B600A8,#7621B0)}.c-base{background:#5A5560}
+.wf{display:flex;align-items:flex-end;gap:36px;height:400px;padding:0 20px;border-bottom:2px solid var(--line)}
+.wcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:10px}
+.wcol .blk{width:100%;border-radius:14px 14px 4px 4px;transform-origin:bottom}
+.on .wcol .blk{animation:rise 1s var(--ease) both;animation-delay:calc(var(--i,0) * 350ms + 300ms)}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.wcol .val{font-family:var(--f-num);font-size:34px;font-weight:800;direction:ltr;unicode-bidi:isolate}
+.wcap{display:flex;gap:36px;padding:12px 20px 0}
+.wcap span{flex:1;text-align:center;font-size:21px;color:var(--ink2)}
+.tl{display:flex;flex-direction:column;gap:26px}
+.tlr{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:center;font-size:22px}
+.tlr>span{color:var(--ink2)}
+.tlt{position:relative;height:56px;background:#232028;border-radius:14px;direction:ltr}
+.seg{position:absolute;top:0;bottom:0;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;color:#fff;transform-origin:left;white-space:nowrap}
+.on .seg{animation:grow 1.1s var(--ease) both;animation-delay:calc(var(--i,0) * 350ms + 400ms)}
+.rts{display:flex;gap:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.co-btn{font:inherit;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 18px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:border-color .2s,background .2s}
+.co-btn b{font-size:21px}
+.co-btn>span{font-size:16px;color:var(--ink3)}
+.co-btn:hover{border-color:var(--mag)}
+.co-btn.cur{background:#3B1A55;border-color:var(--mag)}
+.co-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cmp .ln{grid-template-columns:1fr 220px 220px;padding:7px 12px;font-size:22px}
+.cmp .ln.all{grid-template-columns:1fr 190px 190px 190px;padding:5px 12px;font-size:21px}
+.cmp .ln.all .v{font-size:22px}
+#co{font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:8px 14px;border:1px solid var(--mag);background:#1B1922;color:var(--ink);max-width:260px}
+.rt{flex:1;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 26px}
+.rt small{display:block;font-size:19px;color:var(--ink3)}
+.rt b{font-family:var(--f-num);font-size:44px;direction:ltr;display:inline-block}
+.rt .u{font-size:19px;color:var(--ink2)}
+.pick{display:flex;gap:16px}
+.pk{flex:1;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+.pk.cur{border-color:var(--mag);box-shadow:0 0 0 2px rgba(226,140,255,.35)}
+.pk h3{margin:0;font-size:28px}
+.pk p{font-size:20px;color:var(--ink2)}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(5,5,7,.95),rgba(5,5,7,0));direction:rtl;z-index:5;flex-wrap:wrap}
+#bar button{font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:8px 16px;cursor:pointer;border:1px solid var(--line);background:#1B1922;color:var(--ink)}
+#bar .nx{background:var(--grad);border:0;color:#fff}
+#bar button[aria-pressed="true"]{background:#3B1A55;border-color:var(--mag)}
+#bar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#bar .sp{flex:1}
+#pg{font-family:var(--f-num);font-size:14px;color:var(--ink3)}
+#prog{position:fixed;top:0;right:0;height:3px;background:var(--grad);z-index:6;transition:width .4s}
+@media (prefers-reduced-motion:reduce){.on *{animation:none!important}}
+</style><style>
+.ul{margin:0;padding:0 28px 0 0;display:flex;flex-direction:column;gap:12px;font-size:23px;line-height:1.5;color:var(--ink)}
+.ul li::marker{color:var(--ok)}.ul.no li::marker{color:var(--bad)}
+.tbl{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px 20px}
+.tr{display:grid;grid-template-columns:170px 1.3fr 1fr;gap:20px;align-items:center;padding:12px 14px;border-radius:12px;font-size:22px;line-height:1.45}
+.tr:nth-child(even):not(.th){background:rgba(238,234,243,.04)}
+.tr.th{font-size:17px;color:var(--ink3);font-weight:600;padding:4px 14px}
+.tr .num{font-size:26px;font-weight:800}
+.t3 .tr{grid-template-columns:1fr 1fr 1.25fr;font-size:20px;padding:9px 14px}
+.t3 .tr small{display:block;font-size:15px;color:var(--ink3);margin-top:2px}
+.t3 .tr .no{color:var(--ok)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid3 .card{padding:24px;gap:10px}.grid3 .card h3{font-size:23px}.grid3 .card p{font-size:19px}
+.hl2{border-color:rgba(226,140,255,.45);background:rgba(182,0,168,.12)}
+.steps{display:flex;flex-direction:column;gap:14px}
+.st{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 24px}
+.st>b{flex:none;width:52px;height:52px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:26px;color:#fff}
+.st h3{margin:0 0 4px;font-size:24px}.st p{font-size:20px;color:var(--ink2);line-height:1.5}
+.mob #bar{flex-wrap:nowrap;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(5,5,7,.97)}
+.mob #bar #pg,.mob #bar .sp,.mob #bar #replay,.mob #bar #fs{display:none}
+.mob #bar button{padding:8px 14px;flex:1}
+.mob #stage{left:0;top:0;transform-origin:0 0;border-radius:0}
+.mob .slide{padding:44px 34px 56px;gap:22px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;justify-content:flex-start!important}
+.mob h1{font-size:50px}.mob h2{font-size:38px}.mob .kick{font-size:21px}
+.mob .lead{font-size:25px}.mob .card p,.mob .lesson{font-size:22px}
+.mob .row{flex-direction:column}
+.mob .grid3{grid-template-columns:1fr}
+.mob .card,.mob .lesson,.mob .flow,.mob .tbl{flex:none!important}
+.mob .wm{font-size:90px!important}
+.mob .tr{grid-template-columns:1fr;gap:4px;font-size:21px}
+.mob .tr.th{display:none}
+.mob .t3 .tr{grid-template-columns:1fr}
+</style>
+<div id="bar">
+  <button type="button" id="prev">السابق</button>
+  <button type="button" class="nx" id="next">التالي</button>
+  <span id="pg"></span>
+  <span class="sp"></span>
+  <button type="button" id="replay">إعادة الحركة</button>
+  <button type="button" id="fs">ملء الشاشة</button>
+</div>
+<div id="prog"></div>
+<div id="stage"></div>
+<script>
+(()=>{
+const stage=document.getElementById('stage');
+stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-content:center">
+  <div class="glow"></div>
+  <div class="a" style="--i:0"><span class="wm" style="font-size:110px">TEN<span class="cap"><i></i></span>R</span></div>
+  <h1 class="a" style="--i:1">تينور كشركة:<br><span class="m">السجل، والتراخيص، وليش ما نحتاج ساما</span></h1>
+  <p class="lead a" style="--i:2">تينور طبقة ثقة بين المشتري الكبير وموردينه وممولينهم. ما يقرض، ولا تمر عليه الفلوس، ولا يحصّل ديون. وهذا اللي يحدد شكله النظامي.</p>
+</section>
+
+<section class="slide" data-t="وش يسوي تينور">
+  <p class="kick a" style="--i:0">نبدأ من الشغل نفسه</p>
+  <h2 class="a" style="--i:1">الترخيص يتحدد بوش تسوي، مو بوش تسمّي نفسك</h2>
+  <div class="row">
+    <div class="card a" style="--i:2"><p class="small" style="color:var(--ok)">✓ تينور يسوي</p>
+      <ul class="ul">
+        <li>يتحقق إن الفاتورة صحيحة ومطابقة لبيانات المشتري</li>
+        <li>يتحقق إن اللي أكّد وتنازل مفوّض بالتوقيع فعلًا</li>
+        <li>يسجّل التأكيد والتنازل بختم زمني ما يتعدّل</li>
+        <li>يمنع تمويل نفس الفاتورة مرتين</li>
+        <li>يبلّغ المشتري إن السداد صار لحساب الممول</li>
+      </ul></div>
+    <div class="card a" style="--i:3"><p class="small" style="color:var(--bad)">✗ تينور ما يسوي</p>
+      <ul class="ul no">
+        <li>ما يقرض، ولا يقرر مين ينموّل</li>
+        <li>ما تمر عليه الفلوس، ولا عنده حساب وسيط</li>
+        <li>ما يجمع أموال من مستثمرين</li>
+        <li>ما يطالب المشتري ولا يحصّل منه</li>
+        <li>ما يعرض عروض تمويل ولا يقارن بينها</li>
+      </ul></div>
+  </div>
+  <div class="lesson a" style="--i:4"><b>كل سطر في عمود «ما يسوي» هو اللي يبعدنا عن ترخيص ساما.</b> لو تغيّر واحد منها، يتغير الجواب.</div>
+</section>
+
+<section class="slide" data-t="مسار الفلوس">
+  <p class="kick a" style="--i:0">مسار الفلوس والبيانات</p>
+  <h2 class="a" style="--i:1">الفلوس تمشي من بنك لبنك مباشرة، وتينور يشوف البيانات بس</h2>
+  <div class="flow a" style="--i:2"><svg viewBox="0 0 1400 470" aria-label="الممول يدفع للمورد، والمشتري يسدد للممول، وتينور في النص يمرر البيانات فقط">
+    <path id="mf1" class="path draw" style="--i:0" pathLength="1" d="M240 120 C500 30 900 30 1160 120" stroke="#FDBA74"/>
+    <path id="mf2" class="path draw" style="--i:1" pathLength="1" d="M700 400 C420 400 250 330 220 200" stroke="#FDBA74"/>
+    <path class="path draw dash" style="--i:2" pathLength="1" d="M1130 170 L790 255" stroke="#E28CFF"/>
+    <path class="path draw dash" style="--i:2" pathLength="1" d="M270 170 L610 255" stroke="#E28CFF"/>
+    <path class="path draw dash" style="--i:3" pathLength="1" d="M700 320 L700 370" stroke="#E28CFF"/>
+    <text class="lbl lblin" style="--i:0" x="700" y="42" text-anchor="middle" fill="#FDBA74">💰 الممول يدفع للمورد اليوم</text>
+    <text class="lbl lblin" style="--i:1" x="340" y="420" text-anchor="middle" fill="#FDBA74">💰 المشتري يسدد للممول بالاستحقاق</text>
+    <text class="lbl lblin" style="--i:2" x="985" y="190" text-anchor="middle" fill="#E28CFF">الفاتورة</text>
+    <text class="lbl lblin" style="--i:2" x="420" y="190" text-anchor="middle" fill="#E28CFF">التنازل المسجّل</text>
+    <circle r="9" fill="#FDBA74"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#mf1"/></animateMotion></circle>
+    <circle r="9" fill="#FDBA74"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"><mpath href="#mf2"/></animateMotion></circle>
+    <g class="nd"><rect x="1050" y="80" width="260" height="90" rx="20"/><text x="1180" y="120" text-anchor="middle">المورد</text><text class="s" x="1180" y="150" text-anchor="middle">يبيع ويصدر الفاتورة</text></g>
+    <g class="nd"><rect x="90" y="80" width="260" height="90" rx="20"/><text x="220" y="120" text-anchor="middle">الممول المرخّص</text><text class="s" x="220" y="150" text-anchor="middle">بنك أو شركة تمويل</text></g>
+    <g class="nd"><rect x="570" y="370" width="260" height="90" rx="20"/><text x="700" y="410" text-anchor="middle">المشتري</text><text class="s" x="700" y="440" text-anchor="middle">يأكد ويتنازل</text></g>
+    <g class="nd hot"><rect x="590" y="230" width="220" height="90" rx="20"/><text x="700" y="270" text-anchor="middle">تينور</text><text class="s" x="700" y="300" text-anchor="middle">بيانات فقط</text></g>
+  </svg></div>
+  <div class="lesson a" style="--i:4"><b>البرتقالي فلوس، والبنفسجي بيانات.</b> ولا خط برتقالي يمر على تينور، وهذا أهم شي يحمي وضعه النظامي.</div>
+</section>
+
+<section class="slide" data-t="الشكل النظامي">
+  <p class="kick a" style="--i:0">الشكل النظامي للشركة</p>
+  <h2 class="a" style="--i:1">شركة تقنية عادية، تنتسجل في المركز السعودي للأعمال</h2>
+  <div class="row">
+    <div class="card a" style="--i:2"><p class="small">الخيار الأول</p><h3>شركة مساهمة مبسطة</h3><p>الأنسب لشركة ناشئة بتدخل مستثمرين لاحقًا. نظام الشركات الجديد صممها لهالغرض، ونقل الأسهم فيها أسهل.</p><span class="flag g">نوصي فيها</span></div>
+    <div class="card a" style="--i:3"><p class="small">الخيار الثاني</p><h3>شركة ذات مسؤولية محدودة</h3><p>أبسط في التأسيس والإدارة. تنفع لو بنبدأ بتمويل ذاتي من الفريق، ونقدر نحوّلها بعدين.</p></div>
+    <div class="card a" style="--i:4"><p class="small">رأس المال</p><h3>ما فيه حد أدنى نظامي</h3><p>النشاط التقني ما له رأس مال مفروض. ولو كنا وسيط تمويل كان المطلوب <span class="num">2</span> مليون، ولو كنا نحصّل ديون <span class="num">10</span> مليون.</p></div>
+  </div>
+  <div class="lesson a" style="--i:5"><b>الملاك:</b> أعضاء الفريق الأربعة بحصص متفق عليها، مع اتفاقية مؤسسين تحدد الأدوار والاستحقاق (Vesting) قبل أول مستثمر.</div>
+</section>
+
+<section class="slide" data-t="أنشطة السجل">
+  <p class="kick a" style="--i:0">الأنشطة المقترحة في السجل التجاري</p>
+  <h2 class="a" style="--i:1">ثلاث أنشطة تقنية، وولا نشاط فيه كلمة «تمويل»</h2>
+  <div class="tbl a" style="--i:2">
+    <div class="tr th"><span>الرمز</span><span>النشاط</span><span>ليش نحتاجه</span></div>
+    <div class="tr"><span class="num m">620102</span><span>تصميم وبرمجة البرمجيات الخاصة</span><span>منصة التأكيد والتنازل نفسها</span></div>
+    <div class="tr"><span class="num m">631121</span><span>إقامة البنية الأساسية لاستضافة المواقع وخدمات تجهيز البيانات</span><span>معالجة بيانات الفواتير وربطها مع الممولين</span></div>
+    <div class="tr"><span class="num m">620104</span><span>تصميم تجربة المستخدم ورحلة العميل</span><span>اختياري: لو بنقدم الخدمة للمشترين كمنتج</span></div>
+  </div>
+  <div class="row">
+    <div class="card a" style="--i:3"><p class="small" style="color:var(--bad)">✗ ما نضيفه</p><h3><span class="num">631111</span> تقديم خدمات التصديق الرقمي</h3><p>هذا نشاط له ترخيص خاص. نستخدم نفاذ والتوقيع الإلكتروني من مزود مرخّص بدل ما نكون واحد.</p></div>
+    <div class="card a" style="--i:4"><p class="small" style="color:var(--bad)">✗ وما نضيف</p><h3>أي نشاط تمويل أو وساطة أو تحصيل</h3><p>وجودها في السجل لحاله يخلي البنوك والجهات تعاملنا كجهة مالية، ويفتح علينا متطلبات ما نحتاجها.</p></div>
+  </div>
+  <p class="small a" style="--i:5">الرموز من الدليل الوطني للأنشطة الاقتصادية (ISIC4). الدليل يتحدّث، فنتأكد من الرمز والاسم وقت الإصدار في المركز السعودي للأعمال.</p>
+</section>
+
+<section class="slide" data-t="التسجيلات">
+  <p class="kick a" style="--i:0">التسجيلات اللي نحتاجها فعلًا</p>
+  <h2 class="a" style="--i:1">ما نحتاج ساما، بس نحتاج خمس جهات ثانية</h2>
+  <div class="grid3">
+    <div class="card a" style="--i:2"><h3>هيئة الزكاة والضريبة والجمارك</h3><p>تسجيل ضريبة القيمة المضافة لما يتعدى الإيراد <span class="num">375</span> ألف. وربط للتحقق من الفاتورة الإلكترونية، بموافقة المورد والمشتري.</p></div>
+    <div class="card a" style="--i:3"><h3>سدايا · حماية البيانات الشخصية</h3><p>نتعامل مع بيانات مفوّضين وموردين، فنلتزم بنظام حماية البيانات: سياسة خصوصية، وموافقات، وتسجيل في منصتهم لو انطبق علينا.</p></div>
+    <div class="card a" style="--i:4"><h3>الهيئة الوطنية للأمن السيبراني</h3><p>الضوابط الأساسية والاستضافة داخل المملكة. البنك ما يربط معنا بدونها، حتى لو النظام ما يفرضها علينا مباشرة.</p></div>
+    <div class="card a" style="--i:5"><h3>نفاذ</h3><p>ربط للتحقق من هوية المفوّض بالتوقيع وقت التأكيد والتنازل، بدل ما نبني نظام هوية من عندنا.</p></div>
+    <div class="card a" style="--i:6"><h3>أساسيات أي شركة</h3><p>الغرفة التجارية، وقوى، والتأمينات، والعنوان الوطني.</p></div>
+    <div class="card a hl2" style="--i:7"><h3>والممول؟</h3><p>هو اللي معه ترخيص ساما، وهو اللي يوقّع عقد التمويل مع المورد.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-t="ليش ما نحتاج ساما">
+  <p class="kick a" style="--i:0">ليش ما نحتاج ترخيص من ساما</p>
+  <h2 class="a" style="--i:1">ساما ترخّص خمس أنشطة قريبة منا، وتينور ما يسوي ولا وحدة</h2>
+  <div class="tbl t3 a" style="--i:2">
+    <div class="tr th"><span>النشاط المنظّم</span><span>وش يعني</span><span>تينور؟</span></div>
+    <div class="tr"><span><b>التمويل</b><small>نظام مراقبة شركات التمويل</small></span><span>يقرض ويتحمّل مخاطر السداد</span><span class="no">✗ الممول المرخّص هو اللي يموّل</span></div>
+    <div class="tr"><span><b>خدمات المدفوعات</b><small>نظام المدفوعات وخدماتها</small></span><span>يستلم فلوس الغير ويحوّلها</span><span class="no">✗ الفلوس من حساب لحساب مباشرة</span></div>
+    <div class="tr"><span><b>التمويل الجماعي بالدين</b></span><span>يجمع أموال مستثمرين ويقرضها</span><span class="no">✗ ما عندنا مستثمرين ولا محافظ</span></div>
+    <div class="tr"><span><b>الوساطة الرقمية</b><small>نشاط مساند · رأس مال <span class="num">2</span> مليون</small></span><span>يربط طالب التمويل بالممولين ويعرض عروضهم</span><span class="no">✗ نخدم المشتري ونتحقق من الفاتورة، والمورد يختار ممولة بنفسه</span></div>
+    <div class="tr"><span><b>تحصيل الديون</b><small>نشاط مساند · رأس مال <span class="num">10</span> مليون</small></span><span>يطالب المدين نيابة عن الممول</span><span class="no">✗ المشتري يسدد للممول مباشرة</span></div>
+  </div>
+  <div class="lesson a" style="--i:3"><b>تينور أقرب لمزوّد أنظمة الفوترة الإلكترونية منه لجهة تمويل:</b> يخدم البنوك والشركات بالبيانات، والقرار والفلوس عندهم.</div>
+</section>
+
+<section class="slide" data-t="الخطوط الحمراء">
+  <p class="kick a" style="--i:0">الخطوط الحمراء</p>
+  <h2 class="a" style="--i:1">لو سوينا وحدة من هذي، نحتاج ترخيص</h2>
+  <div class="grid3">
+    <div class="card a" style="--i:2"><span class="flag r">وساطة رقمية</span><p>نعرض على المورد عروض أكثر من ممول ونقارن بينها.</p></div>
+    <div class="card a" style="--i:3"><span class="flag r">وساطة رقمية</span><p>ناخذ نسبة من مبلغ التمويل، أو عمولة ما تنصرف إلا إذا تم التمويل.</p></div>
+    <div class="card a" style="--i:4"><span class="flag r">مدفوعات</span><p>نستلم فلوس المشتري ونحوّلها للممول، أو نفتح حساب وسيط باسمنا.</p></div>
+    <div class="card a" style="--i:5"><span class="flag r">تمويل</span><p>نضمن السداد، أو ندفع للمورد من فلوسنا ونسترد بعدين.</p></div>
+    <div class="card a" style="--i:6"><span class="flag r">تحصيل ديون</span><p>نتابع المشتري المتأخر ونطالبه نيابة عن الممول.</p></div>
+    <div class="card a" style="--i:7"><span class="flag r">تمويل جماعي</span><p>نفتح للأفراد أو الشركات يستثمرون في الفواتير عن طريقنا.</p></div>
+  </div>
+  <div class="lesson a" style="--i:8"><b>لو احتجنا أي وحدة منها مستقبلًا،</b> ندخلها عن طريق البيئة التجريبية التشريعية في ساما، أو بشراكة مع جهة مرخّصة، مو بدون ترخيص.</div>
+</section>
+
+<section class="slide" data-t="نموذج الإيراد">
+  <p class="kick a" style="--i:0">نموذج إيراد يحافظ على الوضع</p>
+  <h2 class="a" style="--i:1">نأخذ رسوم على الخدمة التقنية، مو على التمويل</h2>
+  <div class="row">
+    <div class="card a" style="--i:2"><span class="big m" style="font-size:64px">١</span><h3>اشتراك سنوي من المشتري</h3><p>حسب عدد الموردين اللي يأكد فواتيرهم. يربطنا بالعميل الأساسي: التاجر الكبير.</p></div>
+    <div class="card a" style="--i:3"><span class="big m" style="font-size:64px">٢</span><h3>رسم ثابت لكل تحقق</h3><p>يدفعه الممول على كل فاتورة يطلب التحقق منها. نفس الرسم سواء موّل أو ما موّل، ومو نسبة من المبلغ.</p></div>
+    <div class="card a" style="--i:4"><span class="big m" style="font-size:64px">٣</span><h3>ربط تقني للبنوك</h3><p>رسوم ثابتة على ربط واجهات البرمجة (API) والتقارير، مثل أي مزود خدمة تقنية.</p></div>
+  </div>
+  <div class="lesson a" style="--i:5"><b>الفرق اللي يهم ساما:</b> هل إيرادك يزيد كل ما زاد التمويل؟ لو لا، أنت مزود تقنية. لو نعم، أنت قريب من الوساطة.</div>
+</section>
+
+<section class="slide" data-t="مين يتحمل الترخيص">
+  <p class="kick a" style="--i:0">الترخيص موجود، بس عند غيرنا</p>
+  <h2 class="a" style="--i:1">الممول مرخّص، وتينور مزوّد خدمة له</h2>
+  <div class="row">
+    <div class="card a" style="--i:2"><p class="small">الممول المرخّص من ساما</p><h3>يدرس، ويموّل، ويتحمّل المخاطر</h3><p>يوقّع عقد التمويل مع المورد، ويقرر السعر، ويستلم السداد من المشتري. كل التزامات ساما عليه.</p></div>
+    <div class="card a" style="--i:3"><p class="small">تينور</p><h3>مزوّد خدمة تقنية للممول</h3><p>البنك يتعامل معنا كإسناد لطرف ثالث. قواعد ساما للإسناد تنطبق على البنك، وهو يطلب منا: أمن سيبراني، واستضافة محلية، وخطة استمرارية، وحق تدقيق.</p></div>
+  </div>
+  <div class="lesson a" style="--i:4"><b>يعني نجهّز لتقييم الموردين عند البنوك من أول يوم،</b> لأنه هو بوابتنا الحقيقية، مو ترخيص ساما.</div>
+</section>
+
+<section class="slide" data-t="الخطوات">
+  <p class="kick a" style="--i:0">الخطوات</p>
+  <h2 class="a" style="--i:1">خمس خطوات من السجل إلى أول فاتورة</h2>
+  <div class="steps">
+    <div class="st a" style="--i:2"><b class="num">1</b><div><h3>التأسيس</h3><p>شركة مساهمة مبسطة في المركز السعودي للأعمال، بالأنشطة التقنية الثلاث.</p></div></div>
+    <div class="st a" style="--i:3"><b class="num">2</b><div><h3>رأي قانوني مكتوب</h3><p>محامي متخصص في أنظمة ساما يراجع نموذج العمل النهائي ونموذج الإيراد، ويأكد إنه خارج نطاق الترخيص.</p></div></div>
+    <div class="st a" style="--i:4"><b class="num">3</b><div><h3>تأكيد من ساما (اختياري)</h3><p>نعرض النموذج على إدارة التقنية المالية في ساما أو فنتك السعودية. تأكيدهم يطمّن البنوك.</p></div></div>
+    <div class="st a" style="--i:5"><b class="num">4</b><div><h3>الأمن وحماية البيانات</h3><p>الضوابط الأساسية للأمن السيبراني، والاستضافة داخل المملكة، والالتزام بنظام حماية البيانات، قبل أول ربط مع ممول.</p></div></div>
+    <div class="st a" style="--i:6"><b class="num">5</b><div><h3>تجربة</h3><p>مشتري واحد، وممول مرخّص واحد، وعدد محدود من الموردين.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-t="الختام" style="justify-content:center">
+  <div class="glow"></div>
+  <div class="a" style="--i:0"><span class="wm" style="font-size:90px">TEN<span class="cap"><i></i></span>R</span></div>
+  <h1 class="m a" style="--i:1;font-size:72px">أمر الله من سعة</h1>
+  <p class="lead a" style="--i:2">تينور شركة تقنية: سجل تجاري بأنشطة برمجية وبيانات، بدون ترخيص ساما، ما دام ما يقرض ولا تمر عليه الفلوس ولا يحصّل ولا يتوسط.</p>
+  <p class="small a" style="--i:3;max-width:1250px;line-height:1.7">المصادر: الدليل الوطني للأنشطة الاقتصادية (وزارة التجارة، الهيئة العامة للإحصاء). نظام مراقبة شركات التمويل ولائحته التنفيذية، وقواعد الترخيص للنشاطات المساندة لنشاط التمويل (ساما). هذا العرض للنقاش الأكاديمي ومو رأي قانوني، والرأي القانوني المكتوب خطوة أساسية قبل التشغيل. فريق FIN 557: عبدالله السعيدي، منصور المدوح، محمد الشثري، خالد الدهيشي.</p>
+</section>
+`;
+const S=[...stage.querySelectorAll('.slide')];let cur=0;
+function fit(){const mob=innerWidth<820&&innerHeight>innerWidth;document.body.classList.toggle('mob',mob);if(mob){const W=760,s=innerWidth/W;stage.style.width=W+'px';stage.style.height=((innerHeight-64)/s)+'px';stage.style.transform='scale('+s+')';return;}stage.style.width='';stage.style.height='';const s=Math.min(innerWidth/1600,(innerHeight-60)/900);stage.style.transform='translate(-50%,calc(-50% - 24px)) scale('+s+')';}
+addEventListener('resize',fit);fit();
+let tx=0,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){show(cur+(dx>0?1:-1));}},{passive:true});
+function show(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j===cur));const s=S[cur];
+document.getElementById('pg').textContent=(cur+1)+' / '+S.length+' · '+s.dataset.t;
+document.getElementById('prog').style.width=((cur+1)/S.length*100)+'%';
+document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===S.length-1;
+try{history.replaceState(null,'','#'+(cur+1));}catch(e){}}
+function replay(){const s=S[cur];s.classList.remove('on');void s.offsetWidth;s.classList.add('on');}
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('replay').onclick=replay;
+document.getElementById('fs').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});}catch(e){}};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();show(cur-1);}});
+stage.addEventListener('click',e=>{if(e.target.closest('button'))return;const r=stage.getBoundingClientRect();show(e.clientX<r.left+r.width/2?cur+1:cur-1);});
+const m=location.hash.match(/^#(\d+)$/);show(m?+m[1]-1:0);
+})();
+</script>
+
+</body>
+</html>
