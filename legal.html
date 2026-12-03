@@ -167,6 +167,8 @@ p{margin:0}
 .mob .tr{grid-template-columns:1fr;gap:4px;font-size:21px}
 .mob .tr.th{display:none}
 .mob .t3 .tr{grid-template-columns:1fr}
+.mob .paths .tr span:nth-child(2)::before{content:"المسار الأول: ";color:var(--mag);font-weight:700}
+.mob .paths .tr span:nth-child(3)::before{content:"المسار الثاني: ";color:var(--org);font-weight:700}
 .law{flex:1.15;background:#121018;border:1px solid var(--line);border-right:4px solid var(--mag);border-radius:22px;padding:24px 28px;display:flex;flex-direction:column;gap:10px}
 .law .src{font-size:16px;font-weight:700;color:var(--mag);margin-top:6px}
 .law blockquote{margin:0;font-size:24px;line-height:1.6;color:var(--ink);font-weight:600}
@@ -194,8 +196,8 @@ const stage=document.getElementById('stage');
 stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-content:center">
   <div class="glow"></div>
   <div class="a" style="--i:0"><span class="wm" style="font-size:110px">TEN<span class="cap"><i></i></span>R</span></div>
-  <h1 class="a" style="--i:1">تينور كشركة:<br><span class="m">السجل، والتراخيص، وليش ما نحتاج ساما</span></h1>
-  <p class="lead a" style="--i:2">تينور طبقة ثقة بين المشتري الكبير وموردينه وممولينهم. ما يقرض، ولا تمر عليه الفلوس، ولا يحصّل ديون. وهذا اللي يحدد شكله النظامي.</p>
+  <h1 class="a" style="--i:1">تينور كشركة:<br><span class="m">السجل، والتراخيص، ومتى نحتاج ساما</span></h1>
+  <p class="lead a" style="--i:2">تينور طبقة ثقة بين المشتري الكبير وموردينه وممولينهم. ما يقرض، ولا تمر عليه الفلوس، ولا يحصّل ديون. والممولين يجون له. وهذا اللي يحدد شكله النظامي، ومتى يحتاج ترخيص.</p>
 </section>
 
 <section class="slide" data-t="وش يسوي تينور">
@@ -216,7 +218,7 @@ stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-con
         <li>ما تمر عليه الفلوس، ولا عنده حساب وسيط</li>
         <li>ما يجمع أموال من مستثمرين</li>
         <li>ما يطالب المشتري ولا يحصّل منه</li>
-        <li>ما يعرض عروض تمويل ولا يقارن بينها</li>
+        <li>في البداية: ما يعرض عروض تمويل ولا أسعار للمورد</li>
       </ul></div>
   </div>
   <div class="lesson a" style="--i:4"><b>كل سطر في عمود «ما يسوي» هو اللي يبعدنا عن ترخيص ساما.</b> لو تغيّر واحد منها، يتغير الجواب.</div>
@@ -287,17 +289,17 @@ stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-con
 
 <section class="slide" data-t="ليش ما نحتاج ساما">
   <p class="kick a" style="--i:0">ليش ما نحتاج ترخيص من ساما</p>
-  <h2 class="a" style="--i:1">ساما ترخّص خمس أنشطة قريبة منا، وتينور ما يسوي ولا وحدة</h2>
+  <h2 class="a" style="--i:1">ساما ترخّص خمس أنشطة قريبة منا: أربع بعيدين عنها، وواحد نلامسه</h2>
   <p class="small a" style="--i:1">الملخص هنا، والشرائح الجاية تفصّل كل نظام بنصه.</p>
   <div class="tbl t3 a" style="--i:2">
     <div class="tr th"><span>النشاط المنظّم</span><span>وش يعني</span><span>تينور؟</span></div>
     <div class="tr"><span><b>التمويل</b><small>نظام مراقبة شركات التمويل</small></span><span>يقرض ويتحمّل مخاطر السداد</span><span class="no">✗ الممول المرخّص هو اللي يموّل</span></div>
     <div class="tr"><span><b>خدمات المدفوعات</b><small>نظام المدفوعات وخدماتها</small></span><span>يستلم فلوس الغير ويحوّلها</span><span class="no">✗ الفلوس من حساب لحساب مباشرة</span></div>
     <div class="tr"><span><b>التمويل الجماعي بالدين</b></span><span>يجمع أموال مستثمرين ويقرضها</span><span class="no">✗ ما عندنا مستثمرين ولا محافظ</span></div>
-    <div class="tr"><span><b>الوساطة الرقمية</b><small>نشاط مساند · رأس مال <span class="num">2</span> مليون</small></span><span>يربط طالب التمويل بالممولين ويعرض عروضهم</span><span class="no">✗ نخدم المشتري ونتحقق من الفاتورة، والمورد يختار ممولة بنفسه</span></div>
+    <div class="tr"><span><b>الوساطة الرقمية</b><small>نشاط مساند · رأس مال <span class="num">2</span> مليون</small></span><span>يربط طالب التمويل بالممولين ويعرض عروضهم</span><span class="no" style="color:var(--org)">⚠ نلامسها: الممولين يجون لتينور. نبقى خارجها في البداية لو ما عرضنا عروض ولا أسعار للمورد</span></div>
     <div class="tr"><span><b>تحصيل الديون</b><small>نشاط مساند · رأس مال <span class="num">10</span> مليون</small></span><span>يطالب المدين نيابة عن الممول</span><span class="no">✗ المشتري يسدد للممول مباشرة</span></div>
   </div>
-  <div class="lesson a" style="--i:3"><b>تينور أقرب لمزوّد أنظمة الفوترة الإلكترونية منه لجهة تمويل:</b> يخدم البنوك والشركات بالبيانات، والقرار والفلوس عندهم.</div>
+  <div class="lesson a" style="--i:3"><b>التمويل والمدفوعات والجماعي والتحصيل: محسومة، ما نحتاج لها ترخيص.</b> الوساطة الرقمية هي السؤال الحقيقي، وجوابها يعتمد على وش يشوف المورد في التطبيق.</div>
 </section>
 
 <section class="slide" data-t="ساما · التمويل">
@@ -347,10 +349,25 @@ stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-con
       <blockquote>«ربط العملاء بجهات التمويل بحسب التزاماتهم الائتمانية وملاءتهم المالية، وعرض الخيارات التمويلية المتاحة لهم».</blockquote>
     </div>
     <div class="col a" style="--i:3">
-      <div class="card"><p class="small">اختبار تينور</p><h3 class="g">ما يقيّم ملاءة المورد، ولا يعرض خيارات تمويل</h3><p>المشتري هو اللي يحدد الممولين المعتمدين في برنامجه، مثل برامج تمويل سلاسل الإمداد في البنوك. وتينور يتحقق من الفاتورة للممول اللي تحدد.</p></div>
-      <div class="card warn"><p class="small">هذي المنطقة الرمادية</p><p>لو صار التطبيق سوق يعرض للمورد ممولين وأسعار يختار بينها، أو صار دخلنا مربوط بتنفيذ التمويل، نقرب من الوساطة الرقمية. وهنا الرأي القانوني ضروري.</p></div>
+      <div class="card"><p class="small">اختبار تينور</p><h3 style="color:var(--org)">الممولين يجون لتينور، فنحن قريبين من التعريف</h3><p>الممول يشترك في تينور ويشوف الفواتير المؤكدة. لو التطبيق عرض للمورد ممول واحد بدون مقارنة، الوضع أخف. لو عرض أكثر من ممول وأسعار يختار بينها، فهذا «عرض الخيارات التمويلية» بالضبط.</p></div>
+      <div class="card warn"><p class="small">الجواب الصريح</p><p>مقارنة العروض تحتاج ترخيص وساطة رقمية. وحتى الممول الواحد يحتاج رأي قانوني، لأن ربط المورد بالممول جزء من التعريف. عشان كذا نقسمها على مسارين، في الشريحة الجاية.</p></div>
     </div>
   </div>
+</section>
+
+<section class="slide" data-t="المسارين">
+  <p class="kick a" style="--i:0">بما إن الممولين يجون لتينور</p>
+  <h2 class="a" style="--i:1">مسارين: نبدأ بدون ترخيص، ونكبر بترخيص وساطة</h2>
+  <div class="tbl t3 paths a" style="--i:2">
+    <div class="tr th"><span></span><span>المسار الأول · سجل الفواتير المؤكدة</span><span>المسار الثاني · سوق الممولين</span></div>
+    <div class="tr"><span><b>وش يشوف الممول</b></span><span>الفواتير المؤكدة اللي المورد سمح له يشوفها</span><span>كل الفواتير المؤكدة المفتوحة للتمويل</span></div>
+    <div class="tr"><span><b>وش يشوف المورد</b></span><span>حالة فاتورته فقط: مؤكدة، متنازل عنها، ممولة</span><span>عروض أكثر من ممول وأسعارهم، ويختار</span></div>
+    <div class="tr"><span><b>وين يصير العرض والعقد</b></span><span>في قناة الممول نفسه (تطبيقه أو فرعه)</span><span>داخل تينور</span></div>
+    <div class="tr"><span><b>الإيراد</b></span><span>اشتراك ثابت ورسم تحقق ثابت</span><span>ممكن عمولة على كل تمويل</span></div>
+    <div class="tr"><span><b>ترخيص ساما</b></span><span class="no">ما نحتاج، بشرط رأي قانوني مكتوب</span><span style="color:var(--org)">ترخيص وساطة رقمية، ورأس مال <span class="num">2</span> مليون</span></div>
+    <div class="tr"><span><b>متى</b></span><span>من اليوم الأول</span><span>بعد التجربة، أو عن طريق البيئة التجريبية</span></div>
+  </div>
+  <div class="lesson a" style="--i:3"><b>المسار الأول يخلينا نشتغل ونثبت الفكرة بسرعة،</b> والمسار الثاني هو اللي يكبّر الإيراد. ونقدر ندخل الثاني بشراكة مع وسيط رقمي مرخّص بدل ما نرخّص بأنفسنا.</div>
 </section>
 
 <section class="slide" data-t="ساما · الجماعي والإسناد">
@@ -385,12 +402,12 @@ stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-con
 </section>
 
 <section class="slide" data-t="نموذج الإيراد">
-  <p class="kick a" style="--i:0">نموذج إيراد يحافظ على الوضع</p>
+  <p class="kick a" style="--i:0">نموذج إيراد يحافظ على الوضع · افتراض: الممول هو اللي يدفع</p>
   <h2 class="a" style="--i:1">نأخذ رسوم على الخدمة التقنية، مو على التمويل</h2>
   <div class="row">
-    <div class="card a" style="--i:2"><span class="big m" style="font-size:64px">١</span><h3>اشتراك سنوي من المشتري</h3><p>حسب عدد الموردين اللي يأكد فواتيرهم. يربطنا بالعميل الأساسي: التاجر الكبير.</p></div>
+    <div class="card a" style="--i:2"><span class="big m" style="font-size:64px">١</span><h3>اشتراك سنوي من الممول</h3><p>الممولين يجون لتينور، فيدفعون اشتراك ثابت للوصول لسجل الفواتير المؤكدة والتحقق منها.</p></div>
     <div class="card a" style="--i:3"><span class="big m" style="font-size:64px">٢</span><h3>رسم ثابت لكل تحقق</h3><p>يدفعه الممول على كل فاتورة يطلب التحقق منها. نفس الرسم سواء موّل أو ما موّل، ومو نسبة من المبلغ.</p></div>
-    <div class="card a" style="--i:4"><span class="big m" style="font-size:64px">٣</span><h3>ربط تقني للبنوك</h3><p>رسوم ثابتة على ربط واجهات البرمجة (API) والتقارير، مثل أي مزود خدمة تقنية.</p></div>
+    <div class="card a" style="--i:4"><span class="big m" style="font-size:64px">٣</span><h3>اشتراك المشتري (اختياري)</h3><p>لوحة للتاجر الكبير يدير فيها التأكيد والتنازل والمفوّضين. نقدر نخليها مجانية في البداية عشان ندخل التجار.</p></div>
   </div>
   <div class="lesson a" style="--i:5"><b>الفرق اللي يهم ساما:</b> هل إيرادك يزيد كل ما زاد التمويل؟ لو لا، أنت مزود تقنية. لو نعم، أنت قريب من الوساطة.</div>
 </section>
@@ -409,11 +426,11 @@ stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-con
   <p class="kick a" style="--i:0">الخطوات</p>
   <h2 class="a" style="--i:1">خمس خطوات من السجل إلى أول فاتورة</h2>
   <div class="steps">
-    <div class="st a" style="--i:2"><b class="num">1</b><div><h3>التأسيس</h3><p>شركة مساهمة مبسطة في المركز السعودي للأعمال، بالأنشطة التقنية الثلاث.</p></div></div>
+    <div class="st a" style="--i:2"><b class="num">1</b><div><h3>التأسيس بالمسار الأول</h3><p>شركة مساهمة مبسطة في المركز السعودي للأعمال، بالأنشطة التقنية الثلاث، والتطبيق ما يعرض عروض للمورد.</p></div></div>
     <div class="st a" style="--i:3"><b class="num">2</b><div><h3>رأي قانوني مكتوب</h3><p>محامي متخصص في أنظمة ساما يراجع نموذج العمل النهائي ونموذج الإيراد، ويأكد إنه خارج نطاق الترخيص.</p></div></div>
     <div class="st a" style="--i:4"><b class="num">3</b><div><h3>تأكيد من ساما (اختياري)</h3><p>نعرض النموذج على إدارة التقنية المالية في ساما أو فنتك السعودية. تأكيدهم يطمّن البنوك.</p></div></div>
     <div class="st a" style="--i:5"><b class="num">4</b><div><h3>الأمن وحماية البيانات</h3><p>الضوابط الأساسية للأمن السيبراني، والاستضافة داخل المملكة، والالتزام بنظام حماية البيانات، قبل أول ربط مع ممول.</p></div></div>
-    <div class="st a" style="--i:6"><b class="num">5</b><div><h3>تجربة</h3><p>مشتري واحد، وممول مرخّص واحد، وعدد محدود من الموردين.</p></div></div>
+    <div class="st a" style="--i:6"><b class="num">5</b><div><h3>تجربة، وبعدها قرار المسار الثاني</h3><p>مشتري واحد وممول مرخّص واحد. لو بغينا مقارنة العروض، نقدّم على ترخيص الوساطة الرقمية أو البيئة التجريبية في ساما.</p></div></div>
   </div>
 </section>
 
@@ -421,7 +438,7 @@ stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-con
   <div class="glow"></div>
   <div class="a" style="--i:0"><span class="wm" style="font-size:90px">TEN<span class="cap"><i></i></span>R</span></div>
   <h1 class="m a" style="--i:1;font-size:72px">أمر الله من سعة</h1>
-  <p class="lead a" style="--i:2">تينور شركة تقنية: سجل تجاري بأنشطة برمجية وبيانات، بدون ترخيص ساما، ما دام ما يقرض ولا تمر عليه الفلوس ولا يحصّل ولا يتوسط.</p>
+  <p class="lead a" style="--i:2">نبدأ شركة تقنية بسجل تجاري بأنشطة برمجية وبيانات، بدون عرض عروض للمورد. ولما نبي سوق ممولين يقارن بينهم المورد، ندخله بترخيص وساطة رقمية.</p>
   <p class="small a" style="--i:3;max-width:1250px;line-height:1.7">المصادر: الدليل الوطني للأنشطة الاقتصادية (وزارة التجارة، الهيئة العامة للإحصاء). ومن أنظمة ساما: نظام مراقبة شركات التمويل (المواد ١ و٤ و١٠)، ونظام المدفوعات وخدماتها، وقواعد الترخيص للنشاطات المساندة لنشاط التمويل، وقواعد ممارسة نشاط التمويل الجماعي بالدين، وقواعد إسناد المهام الخاصة بشركات التمويل. هذا العرض للنقاش الأكاديمي ومو رأي قانوني، والرأي القانوني المكتوب خطوة أساسية قبل التشغيل. فريق FIN 557: عبدالله السعيدي، منصور المدوح، محمد الشثري، خالد الدهيشي.</p>
 </section>
 `;
