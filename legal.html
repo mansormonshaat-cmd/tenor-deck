@@ -363,7 +363,7 @@ stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-con
     <div class="tr"><span><b>وش يشوف الممول</b></span><span>الفواتير المؤكدة اللي المورد سمح له يشوفها</span><span>كل الفواتير المؤكدة المفتوحة للتمويل</span></div>
     <div class="tr"><span><b>وش يشوف المورد</b></span><span>حالة فاتورته فقط: مؤكدة، متنازل عنها، ممولة</span><span>عروض أكثر من ممول وأسعارهم، ويختار</span></div>
     <div class="tr"><span><b>وين يصير العرض والعقد</b></span><span>في قناة الممول نفسه (تطبيقه أو فرعه)</span><span>داخل تينور</span></div>
-    <div class="tr"><span><b>الإيراد</b></span><span>اشتراك ثابت ورسم تحقق ثابت</span><span>ممكن عمولة على كل تمويل</span></div>
+    <div class="tr"><span><b>الإيراد</b></span><span>اشتراك الممول، ورسوم ثابتة من الممول والمورد</span><span>ممكن عمولة على كل تمويل من الطرفين</span></div>
     <div class="tr"><span><b>ترخيص ساما</b></span><span class="no">ما نحتاج، بشرط رأي قانوني مكتوب</span><span style="color:var(--org)">ترخيص وساطة رقمية، ورأس مال <span class="num">2</span> مليون</span></div>
     <div class="tr"><span><b>متى</b></span><span>من اليوم الأول</span><span>بعد التجربة، أو عن طريق البيئة التجريبية</span></div>
   </div>
@@ -392,7 +392,7 @@ stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-con
   <h2 class="a" style="--i:1">لو سوينا وحدة من هذي، نحتاج ترخيص</h2>
   <div class="grid3">
     <div class="card a" style="--i:2"><span class="flag r">وساطة رقمية</span><p>نعرض على المورد عروض أكثر من ممول ونقارن بينها.</p></div>
-    <div class="card a" style="--i:3"><span class="flag r">وساطة رقمية</span><p>ناخذ نسبة من مبلغ التمويل، أو عمولة ما تنصرف إلا إذا تم التمويل.</p></div>
+    <div class="card a" style="--i:3"><span class="flag r">وساطة رقمية</span><p>ناخذ من المورد أو الممول نسبة من مبلغ التمويل، أو رسم ما ينصرف إلا إذا تم التمويل.</p></div>
     <div class="card a" style="--i:4"><span class="flag r">مدفوعات</span><p>نستلم فلوس المشتري، أو نفتح حساب وسيط باسمنا، أو نرسل أوامر دفع للبنك نيابة عن المشتري.</p></div>
     <div class="card a" style="--i:5"><span class="flag r">تمويل</span><p>نضمن السداد، أو ندفع للمورد من فلوسنا ونسترد بعدين.</p></div>
     <div class="card a" style="--i:6"><span class="flag r">تحصيل ديون</span><p>نتابع المشتري المتأخر ونطالبه نيابة عن الممول.</p></div>
@@ -402,14 +402,14 @@ stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-con
 </section>
 
 <section class="slide" data-t="نموذج الإيراد">
-  <p class="kick a" style="--i:0">نموذج إيراد يحافظ على الوضع · افتراض: الممول هو اللي يدفع</p>
+  <p class="kick a" style="--i:0">نموذج إيراد يحافظ على الوضع · الممول والمورد يدفعون</p>
   <h2 class="a" style="--i:1">نأخذ رسوم على الخدمة التقنية، مو على التمويل</h2>
   <div class="row">
     <div class="card a" style="--i:2"><span class="big m" style="font-size:64px">١</span><h3>اشتراك سنوي من الممول</h3><p>الممولين يجون لتينور، فيدفعون اشتراك ثابت للوصول لسجل الفواتير المؤكدة والتحقق منها.</p></div>
     <div class="card a" style="--i:3"><span class="big m" style="font-size:64px">٢</span><h3>رسم ثابت لكل تحقق</h3><p>يدفعه الممول على كل فاتورة يطلب التحقق منها. نفس الرسم سواء موّل أو ما موّل، ومو نسبة من المبلغ.</p></div>
-    <div class="card a" style="--i:4"><span class="big m" style="font-size:64px">٣</span><h3>اشتراك المشتري (اختياري)</h3><p>لوحة للتاجر الكبير يدير فيها التأكيد والتنازل والمفوّضين. نقدر نخليها مجانية في البداية عشان ندخل التجار.</p></div>
+    <div class="card a" style="--i:4"><span class="big m" style="font-size:64px">٣</span><h3>رسم ثابت من المورد</h3><p>على كل فاتورة يأكدها المشتري ويتسجل تنازلها. نفس الرسم سواء انموّلت أو لا، ومو نسبة من مبلغ التمويل. والمشتري مجاني عشان يدخل بسهولة.</p></div>
   </div>
-  <div class="lesson a" style="--i:5"><b>الفرق اللي يهم ساما:</b> هل إيرادك يزيد كل ما زاد التمويل؟ لو لا، أنت مزود تقنية. لو نعم، أنت قريب من الوساطة.</div>
+  <div class="lesson a" style="--i:5"><b>الفرق اللي يهم ساما:</b> هل الرسم ينصرف بس إذا تم التمويل، أو يكبر مع مبلغه؟ لو لا، أنت مزود تقنية. لو نعم، أنت قريب من الوساطة. وهذا ينطبق على رسوم المورد قبل الممول.</div>
 </section>
 
 <section class="slide" data-t="مين يتحمل الترخيص">
