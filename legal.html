@@ -167,6 +167,16 @@ p{margin:0}
 .mob .tr{grid-template-columns:1fr;gap:4px;font-size:21px}
 .mob .tr.th{display:none}
 .mob .t3 .tr{grid-template-columns:1fr}
+.law{flex:1.15;background:#121018;border:1px solid var(--line);border-right:4px solid var(--mag);border-radius:22px;padding:24px 28px;display:flex;flex-direction:column;gap:10px}
+.law .src{font-size:16px;font-weight:700;color:var(--mag);margin-top:6px}
+.law blockquote{margin:0;font-size:24px;line-height:1.6;color:var(--ink);font-weight:600}
+.law .lst{font-size:20px;line-height:1.65;color:var(--ink2)}
+.law mark{background:rgba(253,186,116,.18);color:var(--org);padding:0 6px;border-radius:6px}
+.col{flex:1;display:flex;flex-direction:column;gap:16px}
+.col .card{flex:none;padding:22px 24px;gap:8px}.col .card h3{font-size:23px}.col .card p{font-size:19px}
+h3.g{color:var(--ok)}h3.m{color:var(--mag)}
+.card.warn{border-color:rgba(255,138,138,.35);background:rgba(255,138,138,.06)}.card.warn .small{color:var(--bad)}
+.mob .law blockquote{font-size:23px}.mob .law .lst{font-size:21px}
 </style>
 <div id="bar">
   <button type="button" id="prev">السابق</button>
@@ -278,6 +288,7 @@ stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-con
 <section class="slide" data-t="ليش ما نحتاج ساما">
   <p class="kick a" style="--i:0">ليش ما نحتاج ترخيص من ساما</p>
   <h2 class="a" style="--i:1">ساما ترخّص خمس أنشطة قريبة منا، وتينور ما يسوي ولا وحدة</h2>
+  <p class="small a" style="--i:1">الملخص هنا، والشرائح الجاية تفصّل كل نظام بنصه.</p>
   <div class="tbl t3 a" style="--i:2">
     <div class="tr th"><span>النشاط المنظّم</span><span>وش يعني</span><span>تينور؟</span></div>
     <div class="tr"><span><b>التمويل</b><small>نظام مراقبة شركات التمويل</small></span><span>يقرض ويتحمّل مخاطر السداد</span><span class="no">✗ الممول المرخّص هو اللي يموّل</span></div>
@@ -289,13 +300,83 @@ stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-con
   <div class="lesson a" style="--i:3"><b>تينور أقرب لمزوّد أنظمة الفوترة الإلكترونية منه لجهة تمويل:</b> يخدم البنوك والشركات بالبيانات، والقرار والفلوس عندهم.</div>
 </section>
 
+<section class="slide" data-t="ساما · التمويل">
+  <p class="kick a" style="--i:0">من نصوص ساما — ١ من ٤</p>
+  <h2 class="a" style="--i:1">نظام مراقبة شركات التمويل: الترخيص لمن «يمنح الائتمان»</h2>
+  <div class="row">
+    <div class="law a" style="--i:2">
+      <p class="src">المادة الأولى · التعريفات</p>
+      <blockquote>التمويل: «منح الائتمان بعقود للأنشطة المنصوص عليها في هذا النظام».</blockquote>
+      <p class="src">المادة الرابعة · الفقرة ١</p>
+      <blockquote>«تحظر مزاولة أي من نشاطات التمويل المحددة في هذا النظام إلا بعد الحصول على ترخيص».</blockquote>
+      <p class="src">المادة العاشرة · الفقرة ١</p>
+      <p class="lst">التمويل العقاري · تمويل الأصول الإنتاجية · <mark>تمويل المنشآت الصغيرة والمتوسطة</mark> · الإيجار التمويلي · بطاقات الائتمان · التمويل الاستهلاكي · التمويل متناهي الصغر · وأي نشاط توافق عليه ساما.</p>
+    </div>
+    <div class="col a" style="--i:3">
+      <div class="card"><p class="small">اختبار تينور</p><h3 class="g">ما يمنح ائتمان، ولا يوقّع عقد ائتمان</h3><p>تمويل فاتورة المورد يدخل تحت «تمويل المنشآت الصغيرة والمتوسطة»، وهذا نشاط الممول المرخّص، مو نشاط تينور.</p></div>
+      <div class="card warn"><p class="small">الخط الأحمر</p><p>لو دفعنا للمورد من فلوسنا، أو ضمنّا السداد للممول، صرنا نمنح ائتمان، وتنطبق علينا المادة الرابعة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="ساما · المدفوعات">
+  <p class="kick a" style="--i:0">من نصوص ساما — ٢ من ٤</p>
+  <h2 class="a" style="--i:1">نظام المدفوعات وخدماتها: الترخيص لمن ينفّذ الدفع</h2>
+  <div class="row">
+    <div class="law a" style="--i:2">
+      <p class="src">تعريف خدمات المدفوعات</p>
+      <blockquote>«خدمات تنفيذ عمليات دفع الأموال أو تحويلها أو معالجتها»، ومنها التحويلات والنقد الإلكتروني والمحافظ.</blockquote>
+      <p class="src">الترخيص</p>
+      <p class="lst">تقديم خدمات المدفوعات أو تشغيل نظمها داخل المملكة يحتاج ترخيص من البنك المركزي. والنظام يسمح لساما تعفي من بعض الاشتراطات لتحفيز الابتكار، حسب اللوائح.</p>
+    </div>
+    <div class="col a" style="--i:3">
+      <div class="card"><p class="small">اختبار تينور</p><h3 class="g">ما ينفّذ دفع، ولا يحوّل، ولا يعالج عمليات دفع</h3><p>الممول يحوّل للمورد من حسابه، والمشتري يسدد للممول من حسابه. تينور يرسل إشعار «السداد صار لحساب الممول»، وهذا معلومة، مو أمر دفع.</p></div>
+      <div class="card warn"><p class="small">الخط الأحمر</p><p>لو استلمنا فلوس، أو فتحنا حساب وسيط، أو أرسلنا أوامر دفع للبنك نيابة عن المشتري (بدء الدفع)، صرنا مقدم خدمات مدفوعات.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="ساما · الأنشطة المساندة">
+  <p class="kick a" style="--i:0">من نصوص ساما — ٣ من ٤</p>
+  <h2 class="a" style="--i:1">قواعد النشاطات المساندة: الوساطة الرقمية وتحصيل الديون</h2>
+  <div class="row">
+    <div class="law a" style="--i:2">
+      <p class="src">الأساس النظامي</p>
+      <p class="lst">المادة العاشرة (فقرة ٢) من نظام مراقبة شركات التمويل تعطي ساما ترخيص «النشاطات المساندة لنشاط التمويل». والقواعد حددت نشاطين: الوساطة الرقمية (رأس مال <span class="num">2</span> مليون) وتحصيل ديون جهات التمويل (<span class="num">10</span> مليون).</p>
+      <p class="src">كيف تصف ساما الوساطة الرقمية</p>
+      <blockquote>«ربط العملاء بجهات التمويل بحسب التزاماتهم الائتمانية وملاءتهم المالية، وعرض الخيارات التمويلية المتاحة لهم».</blockquote>
+    </div>
+    <div class="col a" style="--i:3">
+      <div class="card"><p class="small">اختبار تينور</p><h3 class="g">ما يقيّم ملاءة المورد، ولا يعرض خيارات تمويل</h3><p>المشتري هو اللي يحدد الممولين المعتمدين في برنامجه، مثل برامج تمويل سلاسل الإمداد في البنوك. وتينور يتحقق من الفاتورة للممول اللي تحدد.</p></div>
+      <div class="card warn"><p class="small">هذي المنطقة الرمادية</p><p>لو صار التطبيق سوق يعرض للمورد ممولين وأسعار يختار بينها، أو صار دخلنا مربوط بتنفيذ التمويل، نقرب من الوساطة الرقمية. وهنا الرأي القانوني ضروري.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-t="ساما · الجماعي والإسناد">
+  <p class="kick a" style="--i:0">من نصوص ساما — ٤ من ٤</p>
+  <h2 class="a" style="--i:1">التمويل الجماعي بالدين، وقواعد الإسناد اللي تجينا عن طريق الممول</h2>
+  <div class="row">
+    <div class="law a" style="--i:2">
+      <p class="src">قواعد ممارسة نشاط التمويل الجماعي بالدين</p>
+      <p class="lst">شركة مساهمة مرخّصة تشغّل منصة إلكترونية تتوسط بين ممولين (أفراد أو منشآت) ومستفيدين يحتاجون قروض، وتحتاج ترخيص ساما بموجب المادتين الرابعة والخامسة من النظام.</p>
+      <p class="src">قواعد إسناد المهام الخاصة بشركات التمويل</p>
+      <p class="lst">لما شركة التمويل تسند مهمة لطرف ثالث، تبقى المسؤولية عليها أمام ساما، وتلزم مزود الخدمة بعقد واضح ومتطلبات أمن معلومات ورقابة.</p>
+    </div>
+    <div class="col a" style="--i:3">
+      <div class="card"><p class="small">اختبار تينور · الجماعي</p><h3 class="g">ما فيه ممولين يجمعون فلوس عن طريقنا</h3><p>كل فاتورة يمولها ممول مرخّص واحد من ميزانيته. لو فتحنا للأفراد يستثمرون في الفواتير، صرنا منصة تمويل جماعي.</p></div>
+      <div class="card"><p class="small">اختبار تينور · الإسناد</p><h3 class="m">هنا ساما توصلنا، بس عن طريق الممول</h3><p>الممول يعاملنا كمزود خدمة مسنَدة، فنلتزم بشروطه: عقد، وأمن معلومات، واستضافة محلية، وحق تدقيق. نجهزها من أول يوم.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-t="الخطوط الحمراء">
   <p class="kick a" style="--i:0">الخطوط الحمراء</p>
   <h2 class="a" style="--i:1">لو سوينا وحدة من هذي، نحتاج ترخيص</h2>
   <div class="grid3">
     <div class="card a" style="--i:2"><span class="flag r">وساطة رقمية</span><p>نعرض على المورد عروض أكثر من ممول ونقارن بينها.</p></div>
     <div class="card a" style="--i:3"><span class="flag r">وساطة رقمية</span><p>ناخذ نسبة من مبلغ التمويل، أو عمولة ما تنصرف إلا إذا تم التمويل.</p></div>
-    <div class="card a" style="--i:4"><span class="flag r">مدفوعات</span><p>نستلم فلوس المشتري ونحوّلها للممول، أو نفتح حساب وسيط باسمنا.</p></div>
+    <div class="card a" style="--i:4"><span class="flag r">مدفوعات</span><p>نستلم فلوس المشتري، أو نفتح حساب وسيط باسمنا، أو نرسل أوامر دفع للبنك نيابة عن المشتري.</p></div>
     <div class="card a" style="--i:5"><span class="flag r">تمويل</span><p>نضمن السداد، أو ندفع للمورد من فلوسنا ونسترد بعدين.</p></div>
     <div class="card a" style="--i:6"><span class="flag r">تحصيل ديون</span><p>نتابع المشتري المتأخر ونطالبه نيابة عن الممول.</p></div>
     <div class="card a" style="--i:7"><span class="flag r">تمويل جماعي</span><p>نفتح للأفراد أو الشركات يستثمرون في الفواتير عن طريقنا.</p></div>
@@ -341,7 +422,7 @@ stage.innerHTML=`<section class="slide" data-t="الغلاف" style="justify-con
   <div class="a" style="--i:0"><span class="wm" style="font-size:90px">TEN<span class="cap"><i></i></span>R</span></div>
   <h1 class="m a" style="--i:1;font-size:72px">أمر الله من سعة</h1>
   <p class="lead a" style="--i:2">تينور شركة تقنية: سجل تجاري بأنشطة برمجية وبيانات، بدون ترخيص ساما، ما دام ما يقرض ولا تمر عليه الفلوس ولا يحصّل ولا يتوسط.</p>
-  <p class="small a" style="--i:3;max-width:1250px;line-height:1.7">المصادر: الدليل الوطني للأنشطة الاقتصادية (وزارة التجارة، الهيئة العامة للإحصاء). نظام مراقبة شركات التمويل ولائحته التنفيذية، وقواعد الترخيص للنشاطات المساندة لنشاط التمويل (ساما). هذا العرض للنقاش الأكاديمي ومو رأي قانوني، والرأي القانوني المكتوب خطوة أساسية قبل التشغيل. فريق FIN 557: عبدالله السعيدي، منصور المدوح، محمد الشثري، خالد الدهيشي.</p>
+  <p class="small a" style="--i:3;max-width:1250px;line-height:1.7">المصادر: الدليل الوطني للأنشطة الاقتصادية (وزارة التجارة، الهيئة العامة للإحصاء). ومن أنظمة ساما: نظام مراقبة شركات التمويل (المواد ١ و٤ و١٠)، ونظام المدفوعات وخدماتها، وقواعد الترخيص للنشاطات المساندة لنشاط التمويل، وقواعد ممارسة نشاط التمويل الجماعي بالدين، وقواعد إسناد المهام الخاصة بشركات التمويل. هذا العرض للنقاش الأكاديمي ومو رأي قانوني، والرأي القانوني المكتوب خطوة أساسية قبل التشغيل. فريق FIN 557: عبدالله السعيدي، منصور المدوح، محمد الشثري، خالد الدهيشي.</p>
 </section>
 `;
 const S=[...stage.querySelectorAll('.slide')];let cur=0;
